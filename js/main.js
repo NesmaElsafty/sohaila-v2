@@ -407,14 +407,16 @@
   const yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* Theme */
+  /* Theme — default dark; honor saved preference when present */
   const savedTheme = localStorage.getItem("sh-theme");
   if (savedTheme === "dark" || savedTheme === "light") {
     root.setAttribute("data-theme", savedTheme);
+  } else {
+    root.setAttribute("data-theme", "dark");
   }
 
   const syncLogos = () => {
-    const theme = root.getAttribute("data-theme") || "light";
+    const theme = root.getAttribute("data-theme") || "dark";
     document.querySelectorAll("[data-logo-light]").forEach((img) => {
       const next = theme === "dark" ? img.getAttribute("data-logo-dark") : img.getAttribute("data-logo-light");
       if (next) img.setAttribute("src", next);
