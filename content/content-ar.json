@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "policy": "Do not fabricate Arabic marketing copy. Preserve existing V1 UI strings and matched identity only where English source still matches.",
+    "marketingCopyStatus": "missing-or-pending-approval",
+    "uiStringsStatus": "available-from-v1-pending-reuse-review"
+  },
+  "matchedIdentity": {
+    "roleAr": "خبيرة استراتيجيات العلامة التجارية والتسويق ونمو الأعمال",
+    "taglineAr": "بناء العلامات التجارية. صياغة الاستراتيجيات. قيادة النمو.",
+    "status": "from-v1-pending-approval",
+    "note": "Reuse only where English source remains equivalent to locked V2 English.",
+    "source": "V1 Arabic identity strings (prior project materials)"
+  },
+  "ui": {
+    "nav": {
+      "home": "الرئيسية",
+      "about": "عنّي",
+      "expertise": "الخبرات",
+      "portfolio": "المحفظة",
+      "results": "النتائج",
+      "testimonials": "الشهادات",
+      "contact": "تواصل",
+      "cta": "لنتحدث",
+      "openMenu": "فتح القائمة",
+      "closeMenu": "إغلاق القائمة",
+      "primary": "القائمة الرئيسية"
+    },
+    "common": {
+      "exploreExpertise": "استكشف الخبرات",
+      "viewPortfolio": "عرض المحفظة",
+      "contact": "تواصل",
+      "learnMore": "اقرأ المزيد",
+      "viewAll": "عرض الكل",
+      "readMore": "اقرأ المزيد",
+      "backToTop": "العودة للأعلى",
+      "filterAll": "الكل",
+      "close": "إغلاق",
+      "previous": "السابق",
+      "next": "التالي",
+      "emptyFilter": "لا توجد عناصر مطابقة لهذا التصفية.",
+      "formUnavailable": "تكامل نموذج التواصل قيد الإعداد. يُرجى التواصل عبر البريد أو الهاتف.",
+      "skipToContent": "تخطّ إلى المحتوى",
+      "loadMore": "عرض المزيد",
+      "showingCount": "عرض {shown} من {total}",
+      "galleryPosition": "صورة {current} من {total}",
+      "scrollHint": "مرّر أفقياً لعرض الجدول بالكامل",
+      "translationPending": "الترجمة العربية قيد الاعتماد. يُعرض النص الإنجليزي الأصلي."
+    },
+    "footer": {
+      "explore": "استكشف",
+      "contact": "تواصل",
+      "language": "اللغة"
+    },
+    "portfolio": {
+      "all": "كل العملاء",
+      "personal": "العلامات الشخصية والأعمال عالية القيمة",
+      "corporate": "العلامات المؤسسية",
+      "care-beauty": "علامات العناية والجمال",
+      "healthcare": "الرعاية الصحية والمؤسسات الطبية",
+      "real-estate": "العقارات والإنشاءات والخدمات الهندسية",
+      "government": "الجهات الحكومية والمنصات الرقمية",
+      "startups": "الشركات الناشئة"
+    },
+    "_note": "Arabic interface strings only. Full Arabic portfolio body translation PENDING APPROVAL."
+  },
+  "missingMarketingContentIds": [
+    "home.about-me.*",
+    "home.strategic-expertise.*",
+    "home.business-impact.*",
+    "home.industries-markets.*",
+    "home.education-credentials.*",
+    "svc.*",
+    "home.contact.*",
+    "form.*",
+    "nav.selected-work",
+    "nav.insights",
+    "nav.work-with-me",
+    "internal-pages.*",
+    "insights.*"
+  ]
+}

@@ -1,0 +1,541 @@
+Scope  of  Work  
+Sohaila  Halim  -  Personal  Branding  Website  
+01.  Project  Overview  
+Design  and  development  of  a  static,  responsive,  bilingual  (Arabic  &  English)  personal  branding  
+website
+ 
+for
+ 
+Sohaila
+ 
+Halim,
+ 
+showcasing
+ 
+her
+ 
+professional
+ 
+experience,
+ 
+strategic
+ 
+expertise,
+ 
+selected
+ 
+work,
+ 
+and
+ 
+services.
+ 
+The  website  will  be  designed  and  developed  based  on:  
+●  Client- provided  Website  Flow  and  section  structure.  ●  Client- provided  website  content.  ●  Visual  Brand  Guidelines,  including  colors,  typography,  and  visual  elements.  ●  Approved  images,  logos,  and  design  references.  
+All  approved  content  and  brand  identity  will  be  maintained  throughout  the  website  without  
+modification.
+ 
+ 
+02.  Technical  Specifications  
+●  Static  Website.  ●  HTML5,  CSS3,  and  JavaScript.  ●  Responsive  design  across  desktop,  tablet,  and  mobile  devices.  ●  Multilingual  support:  ○  English  (LTR).  ○  Arabic  (RTL).  ●  Language  switching  functionality.  ●  No  CMS  or  administrative  dashboard.  ●  No  database  or  custom  backend  development.  
+03.  Visual  Identity  Implementation  
+The  website  design  will  follow  the  supplied  Sohaila  Halim  Visual  Brand  Guidelines.  
+ 
+ 
+Color  Palette  
+Color  HEX  Code  Fuchsia  Pink  
+#ED0C65  
+Lime  Green  #B5D334  Blush  Pink  #FBEFF3  White  #FFFFFF  Charcoal  #202020  
+Typography  
+●  Headlines:  Bold  Condensed  Sans- serif.  ●  Body  Text:  Clean  Sans- serif.  ●  Arabic  Logo:  Expressive  Calligraphy.  
+Visual  Elements  
+●  Arabic  Calligraphy  Watermark.  ●  Bold  Pink  Blocks.  ●  Minimal  Dividers.  ●  Dynamic  Shapes.  ●  Brand  photography.  ●  Brand  logo  and  visual  assets.  
+Brand  Personality  
+●  Strategic.  ●  Confident.  ●  Energetic.  ●  Growth- focused.  ●  Modern.  
+The  existing  brand  identity  will  be  implemented  throughout  the  website  without  changing  its  
+visual
+ 
+direction.
+ 
+04.  Website  Sitemap  
+The  website  consists  of  six  main  pages:  
+1.  Home.  2.  About.  3.  Expertise.  4.  Selected  Work.  5.  Insights.  
+6.  Work  With  Me.  
+05.  Homepage  Structure  
+The  homepage  consists  of  11  main  sections  based  on  the  provided  Website  Flow  document.  
+ 
+ 
+ 
+Section  01  —  Hero  &  Positioning  
+●  Personal  brand  introduction.  ●  Professional  positioning  headline.  ●  Supporting  description.  ●  Work  With  Me  CTA.  ●  Explore  My  Work  CTA.  ●  Four  animated  counters:  ○  12+  Years  of  Experience.  ○  600+  Projects  &  Engagements.  ○  Working  Since  2014.  ○  6+  Regional  Markets.  
+ 
+Section  02  —  Credibility  Metrics  
+●  Professional  experience  introduction.  ●  Animated  counters.  ●  Eight  interactive  industry  categories:  
+Main  Category  Sub- Sectors  High- Ticket  &  Education  Coaches,  Consultants,  Training,  Personal  Brands  Healthcare  &  Medical  Hospitals,  Clinics,  Healthcare  Products  Real  Estate  &  Engineering  Developers,  Construction,  Architecture,  Interior  Design  Retail  &  Consumer  Brands  FMCG,  Beauty,  Skincare,  E- commerce  
+Corporate  &  B2B  
+Manufacturing,  Professional  Services,  Industrial  Businesses  Digital  Platforms  Apps,  Marketplaces,  Technology  Government  &  Public  Sector  Institutional  Projects,  Digital  Services  Media  &  Creative  Industries  Marketing  Agencies,  Media,  Creative  Services  
+Each  category  will  be  clickable  to  display  its  related  sub- sectors  and  associated  client  examples  
+or
+ 
+case
+ 
+studies.
+ 
+ 
+ 
+ 
+   
+Section  03  —  Trusted  By  
+●  Selected  clients  and  partners  showcase.  ●  Animated  Logo  Wall  based  on  the  provided  reference.  ●  Client  classification  into  five  categories:  ○  Corporate  Brands.  ○  Healthcare.  ○  High- Ticket  Businesses.  ○  Real  Estate.  ○  Consumer  Brands.  
+The  provided  reference:  https:// mahmoudkholief.com/? utm_source=chatgpt.com  Section:  Trusted  By  
+Note:  the  animated  cards  ib  the  sliders  should  be  the  brands  logos  instead  of  the  texts  
+ 
+ 
+  
+
+Section  04  —  About  Me  
+●  Professional  biography.  ●  Professional  background  and  experience.  ●  Strategic  approach.  ●  Implementation  of  the  supplied  content.  
+The  content:   
+BEYOND
+ 
+THE
+ 
+STRATEGY
+ 
+I  Don't  Just  Build  Marketing  Strategies.  I  Build  the  Thinking  Behind  Business  Growth   Sohaila  Halim,  a  Brand,  Marketing  &  Business  Growth  Strategist  with  12+  years  of  experience  
+helping
+ 
+businesses
+ 
+and
+ 
+industry
+ 
+experts
+ 
+navigate
+ 
+competitive
+ 
+markets,
+ 
+build
+ 
+stronger
+ 
+brands,
+ 
+and
+ 
+unlock
+ 
+sustainable
+ 
+growth
+ 
+opportunities.
+  My  approach  connects  business  objectives,  market  intelligence,  brand  positioning,  and  customer  
+acquisition
+ 
+into
+ 
+integrated
+ 
+strategies
+ 
+designed
+ 
+to
+ 
+create
+ 
+measurable
+ 
+commercial
+ 
+value.
+ 
+Section  05  —  Strategic  Expertise  
+Design  and  development  of  six  expertise  cards:  
+●  Brand  Strategy  &  Positioning.  ●  Marketing  Strategy  &  Market  Development.  ●  Business  Growth  &  Development.  ●  Product  &  Offer  Development.  ●  Customer  Acquisition  &  Sales  Funnels.  ●  Strategic  Marketing  Leadership.  
+Each  card  will  include  the  corresponding  title  and  description  provided  by  the  client.  
+The  content:  WHAT  I  BRING  TO  YOUR  BUSINESS  
+Strategy  Across  Every  Dimension  of  Growth   Brand  Strategy  &  Positioning  Marketing  Strategy  &  Market  Development  
+Business  Growth  &  Development  
+Building  distinctive  brands,  competitive  market  positions,  and  compelling  value  propositions.  
+Designing  integrated  strategies  that  connect  business  priorities  with  market  opportunities.  
+Identifying  growth  opportunities,  optimizing  commercial  models,  and  supporting  business  expansion.   
+Product  &  Offer  Development  
+Customer  Acquisition  &  Sales  Funnels  
+Strategic  Marketing  Leadership  
+Transforming  expertise  and  business  capabilities  into  valuable,  market- ready  offers.  
+Building  conversion- focused  acquisition  systems  that  connect  demand  generation  with  revenue.  
+Providing  strategic  direction,  campaign  oversight,  and  cross- functional  execution  leadership.   
+Section  06  —  Business  Impact  &  Results  
+●  Business  impact  introduction.  ●  Presentation  of  business  achievements  and  outcomes.  ●  Implementation  of  the  supplied  content.  
+The  content:   
+BEYOND  VISIBILITY  The  Value  Is  in  the  Business  Impact   From  strengthening  market  positioning  to  accelerating  customer  acquisition  and  developing  
+scalable
+ 
+revenue
+ 
+opportunities,
+ 
+every
+ 
+strategy
+ 
+is
+ 
+designed
+ 
+around
+ 
+meaningful
+ 
+business
+ 
+outcomes.
+  
+ 
+ 
+ 
+ 
+
+Section  07  —  Selected  Case  Studies  (removed)  ●  Selected  projects  and  case  studies  showcase.  ●  Presentation  of  project  results.  ●  Implementation  of  supplied  statistical  tables.  ●  Animated  statistical  visualizations  based  on  the  provided  data.  
+Section  08  —  Industries  &  Markets  
+●  Cross- industry  experience  presentation.  ●  Regional  markets  overview.  ●  Geographic  map  displaying  the  countries  and  markets  served.  
+The  content:  CROSS- INDUSTRY  EXPERIENCE  
+Different  Industries.  One  Strategic  Mindset   Working  across  industries  has  shaped  my  ability  to  recognize  market  patterns,  uncover  
+competitive
+ 
+opportunities,
+ 
+and
+ 
+adapt
+ 
+growth
+ 
+strategies
+ 
+to
+ 
+different
+ 
+business
+ 
+models.
+  
+ Markets  I've  Worked  Across  وﺗﺣﺗﮭم ھﻧﺿﯾف اﻟﺧرﯾطﺔ  اﻟﻠﻲ  ﻓﯾﮭﺎ  اﻟدول   
+Section  09  —  Education  &  Professional  Credentials  
+●  Google  certifications.  ●  Meta  certifications.  ●  Academic  qualifications.  ●  Professional  training.  ●  Professional  experience.  
+All  credentials  will  be  presented  according  to  the  supplied  content.  
+The  reference:  https:// mahmoudkholief.com/? utm_source=chatgpt.com 
+The  section :  Certified  By 
+The  content:  PROFESSIONAL  FOUNDATION  
+
+Strategic  Thinking  Backed  by  Continuous  Learning   Google  Certiﬁed  Google  Digital  Marketing  &  Advertising  Certiﬁcations   Meta  (Facebook)  Certiﬁed  Meta  Marketing  &  Advertising  Certiﬁcations  Meta  Certiﬁed  Media  Planning  Professional   Professional  Qualiﬁcations  –  Master  of  Business  Administration  (MBA)  –  AI  |  AAST  Arab  Academy  for  Science,  Technology,  
+and
+ 
+Maritime
+ 
+Transport
+ –  Mini  Master  of  Business  Administration  (MBA)  –  Marketing  Uppsala  University,  Sweden  –  Neuromarketing  Specialization  Harvard  University,  USA  –  Project  Management  Professional  (PMP)  –  Project  Management  Training  ESLSCA  University,  Egypt  –  Professional  Marketing  Diploma  The  American  University  in  Cairo  (AUC)  –  Google  Certiﬁed  Marketing  Professional  Google   Professional  Experience  –  Former  Media  Consultant  at  Facebook  Professional  experience  in  digital  marketing,  advertising  strategy,  and  performance- driven  
+marketing
+ 
+solutions.
+ 
+Section  10  —  Work  With  Me  
+Design  and  development  of  nine  service  cards  divided  into  two  categories.  
+Strategic  Partnership  Services  
+Service  Price  Strategic  Marketing  Consultation  $60  Brand  &  Marketing  Strategy  Development  $400  
+Ongoing  Marketing  &  Growth  Partnership  
+$600/month  Fractional  Marketing  Leadership  $1,000  
+Each  service  card  includes:  
+●  Service  category.  
+●  Service  title.  ●  Service  description.  ●  What's  included.  ●  Expected  outcome.  ●  Price.  ●  Request  This  Service  CTA.  
+Specialized  Marketing  Services  
+Service  Price  High- Ticket  Sales  Copywriting  $500  
+High- Ticket  Funnel  Development  
+$1,000  High- Ticket  Advertising  Campaigns  $800  Business  Brand  Advertising  &  Growth  $800  
+High- Ticket  Product  &  Offer  Development  
+$2,000  
+Each  service  card  includes:  
+●  Service  category.  ●  Service  title.  ●  Service  description.  ●  Service  inclusions.  ●  Price.  ●  Request  This  Service  CTA.  
+The  content:   
+WAYS
+ 
+TO
+ 
+COLLABORATE
+ 
+The  Right  Strategic  Partnership  for  Your  Next  Stage  of  Growth.   Explore  My  Services  From  focused  strategic  consultations  to  comprehensive  marketing  development  and  ongoing  
+leadership,
+ 
+explore
+ 
+tailored
+ 
+services
+ 
+designed
+ 
+to
+ 
+solve
+ 
+business
+ 
+challenges,
+ 
+strengthen
+ 
+market
+ 
+positioning,
+ 
+and
+ 
+unlock
+ 
+sustainable
+ 
+growth.
+  01 ·  One- to- One  Advisory  02 ·  Project- Based  Engagement  
+Strategic  Marketing  Consultation   Get  expert  strategic  direction  to  address  your  most  pressing  marketing  and  business  challenges.  
+Brand  &  Marketing  Strategy  Development   Build  a  comprehensive  strategy  that  connects  your  brand,  marketing  efforts,  and  commercial  objectives.  
+What's  Included  1.  Business  &  marketing  assessment  2.  Brand  positioning  and  growth  opportunities  3.  Strategic  recommendations  and  priorities  4.  Actionable  next- step  guidance   Expected  Outcome  Clarity,  direction,  and  a  practical  roadmap  for  your  next  decisions.  
+What's  Included  1.  Market  research  &  competitive  analysis  2.  Brand  positioning  &  messaging  3.  Integrated  digital  marketing  strategy  4.  Customer  journey,  funnel  &  growth  roadmap    Expected  Outcome  A  structured,  execution- ready  strategic  plan  aligned  with  your  business  goals.  
+Price:  60$  Price:  400$  
+Request  this  service  Request  this  service   03 ·  Monthly  Strategic  Retainer  04 ·  Executive- Level  Partnership  
+Ongoing  Marketing  &  Growth  Partnership   Access  continuous  strategic  support  to  lead  marketing  initiatives,  optimize  performance,  and  accelerate  growth.  
+Fractional  Marketing  Leadership   Bring  senior- level  strategic  marketing  leadership  into  your  business  without  hiring  a  full- time  executive.  
+What's  Included  1.  Monthly  marketing  planning  &  direction  2.  Campaign  development  and  oversight  3.  Performance  analysis  &  optimization  4.  Growth  initiatives  &  strategic  advisory    Expected  Outcome  Consistent  strategic  direction,  coordinated  execution,  and  ongoing  performance  improvement.  
+What's  Included  1.  Marketing  leadership  &  strategic  planning  2.  Team  direction  and  cross- functional  alignment  3.  Budget  and  performance  oversight  4.  Growth  strategy  &  executive  advisory    Expected  Outcome  Stronger  marketing  leadership,  accountability,  and  alignment  with  business  objectives.  
+Price:  600$/ monthly  Price:  1000$  
+Request  this  service  Request  this  service   Specialized  Marketing  Services  Specialized  Solutions.  Built  for  Conversion  &  Growth.   
+From  high- converting  sales  copy  and  strategic  funnels  to  performance- driven  advertising,  I  
+develop
+ 
+specialized
+ 
+marketing
+ 
+solutions
+ 
+that
+ 
+connect
+ 
+your
+ 
+offers
+ 
+with
+ 
+the
+ 
+right
+ 
+audiences
+ 
+and
+ 
+turn
+ 
+opportunities
+ 
+into
+ 
+measurable
+ 
+business
+ 
+growth.
+   01 /  Messaging  &  Conversion  02 /  Funnel  Strategy  &  Architecture  
+03 /  Performance  Marketing  
+High- Ticket  Sales  Copywriting   Persuasive,  conversion-focused  copy  designed  to  position  premium  offers,  communicate  value,  and  drive  qualiﬁed  prospects  toward  purchase  decisions.  
+High- Ticket  Funnel  Development   Strategic  customer  acquisition  and  conversion  funnels  designed  to  turn  audience  interest  into  qualiﬁed  leads,  booked  calls,  and  high- value  sales  opportunities.  
+High- Ticket  Advertising  Campaigns   Strategic  advertising  campaigns  built  to  attract  qualiﬁed  prospects,  generate  demand  for  premium  offers,  and  optimize  acquisition  performance.  
+Service  Includes  ●  VSL  Scripts  &  Sales  Pages  ●  Landing  Pages  &  Offer  Messaging  ●  Email  &  WhatsApp  Sales  Sequences  ●  Paid  Ad  Scripts  &  Conversion  Copy  
+Service  Includes  ●  Low- Ticket  to  High-Ticket  Funnels  ●  Webinar  &  Challenge  Funnels  ●  Lead  Magnet  &  Assessment  Funnels  ●  Booking,  Upsell  &  Follow- Up  Journeys  
+Service  Includes  ●  Campaign  Strategy  &  Audience  Segmentation  ●  Creative  Angles  &  Advertising  Scripts  ●  Retargeting  &  Lead  Qualiﬁcation  ●  Campaign  Performance  &  Funnel  Optimization  
+Price:  500$  Price:  1000$  Price:  800$  
+Request  this  service  Request  this  service  Request  this  service   04 /  Brand  &  Performance  05 /  Offer  Strategy  
+Business  Brand  Advertising  &  Growth   Integrated  advertising  solutions  designed  to  strengthen  brand  visibility,  acquire  customers,  and  support  measurable  business  growth.  
+High- Ticket  Product  &  Offer  Development   Transform  professional  expertise  into  strategically  positioned,  high- value  offers  supported  by  a  clear  product  ecosystem  and  customer  journey.  
+Service  Includes  ●  Paid  Media  Strategy  &  Campaign  Planning  ●  Brand  Awareness  &  Lead  Generation  
+Service  Includes  ●  Premium  Offer  Positioning  ●  Product  Ladder  &  Pricing  Strategy  ●  Value  Proposition  &  Offer  Architecture  
+●  Multi- Platform  Campaign  Development  ●  Performance  Analysis  &  Optimization  
+●  Low- Ticket  to  High- Ticket  Upsell  Strategy  
+Price:  800$  Price:  2000$  
+Request  this  service  Request  this  service   
+Section  11  —  Contact  &  Conversion  
+●  Contact  and  conversion  headline.  ●  Supporting  content.  ●  Contact  and  booking  section.  ●  The  form  will  redirect  to  the  Email  with  the  selected  services  
+The  content:   
+LET'S
+ 
+BUILD
+ 
+WHAT'S
+ 
+NEXT
+ 
+Your  Next  Stage  of  Growth  Deserves  a  Stronger  Strategy   Whether  you're  building  a  brand,  entering  a  new  market,  reﬁning  your  business  model,  or  
+preparing
+ 
+for
+ 
+your
+ 
+next
+ 
+growth
+ 
+phase,
+ 
+let's
+ 
+explore
+ 
+how
+ 
+the
+ 
+right
+ 
+strategy
+ 
+can
+ 
+move
+ 
+your
+ 
+business
+ 
+forward
+  
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+06.  Internal  Pages  
+Design  and  development  of  the  five  internal  pages  listed  in  the  approved  sitemap:  
+●  About.  ●  Expertise.  ●  Selected  Work.  ●  Insights.  ●  Work  With  Me.  
+The  detailed  structure  of  each  internal  page  will  follow  the  approved  client- provided  content  and  
+requirements.
+ 
+07.  Multilingual  Implementation  
+●  English  and  Arabic  versions  across  all  six  website  pages.  ●  English  LTR  layout.  ●  Arabic  RTL  layout.  ●  Language  switcher.  ●  Bilingual  navigation  and  content.  ●  Bilingual  buttons  and  interactive  components.  ●  Responsive  layouts  for  both  languages.  
+08.  Interactive  Features  
+●  Animated  numerical  counters.  ●  Interactive  industry  categories.  ●  Expandable  sub- sector  content.  ●  Animated  client  Logo  Wall.  ●  Client  categorization.  ●  Geographic  market  map.  ●  Service  request  buttons.  ●  Website  CTA  buttons.  
+09.  Content  Implementation  
+●  Implementation  of  the  client- provided  Website  Flow  content.  ●  Organization  of  content  according  to  the  specified  sections.  ●  Implementation  of  supplied  images,  logos,  and  visual  assets.  ●  Implementation  of  supplied  service  information  and  pricing.  ●  Implementation  of  supplied  statistics  and  case  study  data.  ●  Preservation  of  the  approved  content  and  brand  identity.  
+Content  creation,  copywriting,  and  translation  are  not  included  in  the  scope.  
+10.  Project  Deliverables  Deliverable  Quantity  Main  Website  Pages  6  Homepage  Sections  11  Supported  Languages  2  Layout  Directions  RTL  &  LTR  Interactive  Industry  Categories  8  Client  Categories  5  Strategic  Expertise  Cards  6  Strategic  Partnership  Services  4  Specialized  Marketing  Services  5  Total  Service  Cards  9  Animated  Logo  Wall  2  Geographic  Market  Map  1  
+ 
+11.  Project  Timeline  &  Milestones  
+●  Project  Start  Date:  Monday,  23  November  2026.  ●  Final  Delivery  Date:  Friday,  4  December  2026.  
+The  project  will  be  completed  within  the  agreed  timeline,  subject  to  the  timely  provision  of  
+required
+ 
+materials
+ 
+and
+ 
+client
+ 
+approvals.
+ 
+12.  Financial  Agreement  &  Payment  Terms  
+Total  Project  Cost:  EGP  18,000.  
+Payment  Schedule:  
+●  50%  Down  Payment  —  EGP  9,000:  Payable  before  project  commencement.  ●  50%  Final  Payment  —  EGP  9,000:  Payable  upon  final  project  delivery.  
+The  agreed  project  cost  covers  all  deliverables  specified  in  this  Scope  of  Work.  
+Hosting  subscription  fees,  domain  registration  costs,  and  any  additional  requirements  outside  
+the
+ 
+agreed
+ 
+scope
+ 
+are
+ 
+not
+ 
+included
+ 
+in
+ 
+the
+ 
+total
+ 
+project
+ 
+cost
+ 
+and
+ 
+will
+ 
+be
+ 
+charged
+ 
+separately,
+ 
+where
+ 
+applicable.
+ 
+ 
+ 
+13.  Scope  Limitations  &  Exclusions  
+The  project  scope  is  limited  to  static  website  design  and  frontend  development  based  on  the  
+client-
+provided
+ 
+Website
+ 
+Flow
+ 
+and
+ 
+Visual
+ 
+Brand
+ 
+Guidelines.
+ 
+The  following  items  are  excluded  from  the  agreed  scope  and  final  delivery:  
+●  Search  Engine  Optimization  (SEO).  ●  Website  hosting  and  domain  registration.  ●  Payment  gateway  integration.  ●  Dark  Mode  implementation.  ●  Additional  animations  and  interactive  features  beyond  those  specified  in  the  approved  
+Website
+ 
+Flow
+ 
+document.
+ ●  Custom  backend  development.  ●  Database  development.  ●  CMS  or  administrative  dashboard.  ●  Content  creation  and  copywriting.  ●  Content  translation.  ●  Brand  identity  redesign.  
+Any  additional  requirements  beyond  the  approved  Scope  of  Work  will  be  subject  to  a  separate  
+quotation
+ 
+and
+ 
+timeline
+ 
+upon
+ 
+mutual
+ 
+agreement.
+ 
+ 
+14.  Requirements  Pending  Confirmation  
+●  Arabic  content  availability.  
+ 

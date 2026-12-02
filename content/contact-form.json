@@ -1,0 +1,163 @@
+{
+  "behavior": {
+    "mode": "email-inquiry-preparation",
+    "crm": false,
+    "webhook": false,
+    "note": "Form prepares a mailto payload with selected service. Does not confirm email delivery or booking."
+  },
+  "introduction": {
+    "eyebrowEn": "START THE CONVERSATION",
+    "headlineEn": "Tell Me About Your Business Goals",
+    "descriptionEn": "Share a few details about your business and the support you're looking for, and I'll follow up with next steps.",
+    "source": "SOW form visual pages 13–14 (locked schema from prior validated extraction)",
+    "approvalStatus": "locked"
+  },
+  "inquiryType": {
+    "questionEn": "How would you like to start?",
+    "options": [
+      {
+        "id": "request-service",
+        "labelEn": "Request a Service",
+        "descriptionEn": "Discuss a specific marketing or strategic service."
+      },
+      {
+        "id": "book-call",
+        "labelEn": "Book a Call",
+        "descriptionEn": "Schedule a conversation about your business goals."
+      }
+    ],
+    "approvalStatus": "locked"
+  },
+  "groups": [
+    {
+      "id": "contact-info",
+      "titleEn": "Contact Information — 01",
+      "fields": [
+        {
+          "id": "fullName",
+          "labelEn": "Full Name",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "id": "businessEmail",
+          "labelEn": "Business Email",
+          "required": true,
+          "type": "email"
+        },
+        {
+          "id": "phoneWhatsapp",
+          "labelEn": "Phone / WhatsApp",
+          "required": true,
+          "type": "tel"
+        },
+        {
+          "id": "country",
+          "labelEn": "Country",
+          "required": true,
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "business-info",
+      "titleEn": "Business Information — 02",
+      "fields": [
+        {
+          "id": "company",
+          "labelEn": "Company / Brand / Project Name",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "id": "businessType",
+          "labelEn": "Business Type / Industry",
+          "required": true,
+          "type": "select",
+          "optionsEn": [
+            "Personal Brand / Expert",
+            "High-Ticket Coaching & Consulting",
+            "E-commerce / Consumer Brand",
+            "Healthcare / Medical",
+            "Real Estate / Construction",
+            "Corporate / B2B",
+            "Digital Platform / Technology",
+            "Education / Training",
+            "Other"
+          ]
+        },
+        {
+          "id": "role",
+          "labelEn": "Your Role in the Business",
+          "required": true,
+          "type": "select",
+          "optionsEn": [
+            "Founder / Business Owner",
+            "CEO / Managing Director",
+            "Marketing Director / Manager",
+            "Business Development Manager",
+            "Executive / Decision Maker",
+            "Team Member / Representative",
+            "Other"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inquiry",
+      "titleEn": "Your Inquiry — 03",
+      "fields": [
+        {
+          "id": "serviceInterest",
+          "labelEn": "Service You're Interested In",
+          "required": true,
+          "type": "select-single",
+          "optionsEn": [
+            "Strategic Marketing Consultation",
+            "Brand & Marketing Strategy Development",
+            "Ongoing Marketing & Growth Partnership",
+            "Fractional Marketing Leadership",
+            "High-Ticket Sales Copywriting",
+            "High-Ticket Funnel Development",
+            "High-Ticket Advertising Campaigns",
+            "Business Brand Advertising & Growth",
+            "Product & Offer Development",
+            "Not Sure — Need Guidance"
+          ]
+        },
+        {
+          "id": "projectGoals",
+          "labelEn": "Tell Me About Your Project & Goals",
+          "required": false,
+          "type": "textarea",
+          "placeholderEn": "Share your business challenges, objectives, and what you're looking to achieve...",
+          "note": "No visible required marker in SOW form reference."
+        }
+      ]
+    }
+  ],
+  "submit": {
+    "labelEn": "Prepare Service Request",
+    "approvalStatus": "locked"
+  },
+  "privacyNotice": {
+    "textEn": "Your information will only be used to respond to your inquiry, subject to the website's Privacy Policy.",
+    "privacyPolicyUrl": null,
+    "note": "Privacy Policy URL is a deployment dependency — do not invent a fake link.",
+    "approvalStatus": "locked-text; url-missing"
+  },
+  "serviceIdToOption": {
+    "svc.partnership.consultation": "Strategic Marketing Consultation",
+    "svc.partnership.strategy": "Brand & Marketing Strategy Development",
+    "svc.partnership.retainer": "Ongoing Marketing & Growth Partnership",
+    "svc.partnership.fractional": "Fractional Marketing Leadership",
+    "svc.special.copy": "High-Ticket Sales Copywriting",
+    "svc.special.funnel": "High-Ticket Funnel Development",
+    "svc.special.ads": "High-Ticket Advertising Campaigns",
+    "svc.special.brand-ads": "Business Brand Advertising & Growth",
+    "svc.special.offer": "Product & Offer Development"
+  },
+  "recipientEmail": "Sohaila.a.halim@gmail.com",
+  "source": "scope-of-work form pages 13–14 + validated schema",
+  "arabicStatus": "missing"
+}

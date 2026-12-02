@@ -1,0 +1,105 @@
+{
+  "sitemap": [
+    {
+      "order": 1,
+      "id": "home",
+      "labelEn": "Home"
+    },
+    {
+      "order": 2,
+      "id": "about",
+      "labelEn": "About"
+    },
+    {
+      "order": 3,
+      "id": "expertise",
+      "labelEn": "Expertise"
+    },
+    {
+      "order": 4,
+      "id": "selected-work",
+      "labelEn": "Selected Work"
+    },
+    {
+      "order": 5,
+      "id": "insights",
+      "labelEn": "Insights"
+    },
+    {
+      "order": 6,
+      "id": "work-with-me",
+      "labelEn": "Work With Me"
+    }
+  ],
+  "homepageSections": [
+    {
+      "order": 1,
+      "id": "home.hero",
+      "title": "Hero & Positioning",
+      "active": true
+    },
+    {
+      "order": 2,
+      "id": "home.credibility",
+      "title": "Credibility Metrics",
+      "active": true
+    },
+    {
+      "order": 3,
+      "id": "home.trusted-by",
+      "title": "Trusted By",
+      "active": true
+    },
+    {
+      "order": 4,
+      "id": "home.about-me",
+      "title": "About Me",
+      "active": true
+    },
+    {
+      "order": 5,
+      "id": "home.strategic-expertise",
+      "title": "Strategic Expertise",
+      "active": true
+    },
+    {
+      "order": 6,
+      "id": "home.business-impact",
+      "title": "Business Impact & Results",
+      "active": true
+    },
+    {
+      "order": 7,
+      "id": "home.selected-case-studies",
+      "title": "Selected Case Studies",
+      "active": false,
+      "status": "removed"
+    },
+    {
+      "order": 8,
+      "id": "home.industries-markets",
+      "title": "Industries & Markets",
+      "active": true
+    },
+    {
+      "order": 9,
+      "id": "home.education-credentials",
+      "title": "Education & Professional Credentials",
+      "active": true
+    },
+    {
+      "order": 10,
+      "id": "home.work-with-me",
+      "title": "Work With Me",
+      "active": true
+    },
+    {
+      "order": 11,
+      "id": "home.contact",
+      "title": "Contact & Conversion",
+      "active": true
+    }
+  ],
+  "activeHomepageSectionCount": 10,
+  "source": "scope-of-work"
+}

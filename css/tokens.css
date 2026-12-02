@@ -1,0 +1,118 @@
+/* Sohaila Halim — Design Tokens (Brand Guidelines) */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-latin-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-latin-800.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin-700.woff2") format("woff2");
+}
+
+:root {
+  --fuchsia: #ed0c65;
+  --fuchsia-soft: #ff4d8d;
+  --lime: #b5d334;
+  --lime-deep: #9ab82a;
+  --blush: #fbeff3;
+  --blush-deep: #f5dce6;
+  --white: #ffffff;
+  --charcoal: #202020;
+  --ink: #202020;
+  --ink-muted: #5a5a5a;
+  --ink-faint: #8a8a8a;
+  --line: rgba(32, 32, 32, 0.08);
+  --line-strong: rgba(32, 32, 32, 0.14);
+
+  --bg: #fff8fa;
+  --bg-elevated: #ffffff;
+  --bg-tint: var(--blush);
+  --bg-tint-2: #f3f8df;
+  --surface: #ffffff;
+  --surface-soft: #fff5f8;
+
+  --primary: var(--lime);
+  --primary-contrast: #202020;
+  --accent: var(--fuchsia);
+  --accent-contrast: #ffffff;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 8px 24px rgba(237, 12, 101, 0.06);
+  --shadow-md: 0 18px 48px rgba(32, 32, 32, 0.08);
+  --shadow-lg: 0 28px 70px rgba(237, 12, 101, 0.12);
+  --shadow-float: 0 16px 40px rgba(32, 32, 32, 0.12);
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --header-h: 76px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 420ms;
+}
+
+[data-theme="dark"] {
+  --bg: #2a1a22;
+  --bg-elevated: #352029;
+  --bg-tint: #3a2430;
+  --bg-tint-2: #2f3320;
+  --surface: #3a2430;
+  --surface-soft: #422833;
+  --ink: #fff5f8;
+  --ink-muted: #d7c2cb;
+  --ink-faint: #b49aa5;
+  --line: rgba(255, 245, 248, 0.1);
+  --line-strong: rgba(255, 245, 248, 0.16);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --primary: var(--lime);
+  --primary-contrast: #202020;
+}
