@@ -29,9 +29,8 @@
       <nav class="nav" aria-label="التنقل الرئيسي">
         <a class="nav__link" href="index.html" aria-current="page">الرئيسية</a>
         <a class="nav__link" href="about.html">عنّي</a>
-        <a class="nav__link" href="expertise.html">الخبرات</a>
-        <a class="nav__link" href="selected-work.html">أعمال مختارة</a>
-        <a class="nav__link" href="insights.html">رؤى</a>
+        <a class="nav__link" href="#expertise">الخبرات</a>
+        <a class="nav__link" href="testimonials.html">شهادات</a>
       </nav>
 
       <div class="header-actions">
@@ -43,7 +42,7 @@
         <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع اللوني">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
         </button>
-        <a class="btn btn--primary" href="work-with-me.html">اعمل معي</a>
+        <a class="btn btn--primary" href="index.html#work-with-me">اعمل معي</a>
         <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="فتح القائمة">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -54,15 +53,14 @@
   <nav class="mobile-nav" id="mobile-nav" hidden>
     <a href="index.html" aria-current="page">الرئيسية</a>
     <a href="about.html">عنّي</a>
-    <a href="expertise.html">الخبرات</a>
-    <a href="selected-work.html">أعمال مختارة</a>
-    <a href="insights.html">رؤى</a>
-    <a href="work-with-me.html">اعمل معي</a>
+    <a href="#expertise">الخبرات</a>
+    <a href="testimonials.html">شهادات</a>
   </nav>
 
   <main id="main">
     <!-- Section 01 — Hero -->
-    <section class="hero section" id="home-hero" aria-labelledby="hero-brand">
+    <section class="hero section has-motion-field" id="home-hero" aria-labelledby="hero-brand">
+      <div class="hero__motion" aria-hidden="true"><span class="hero__motion-orb hero__motion-orb--a"></span><span class="hero__motion-orb hero__motion-orb--b"></span><span class="hero__motion-ring"></span></div>
       <div class="container hero__grid">
         <div class="hero__copy" data-reveal="left" style="--reveal-delay: 60ms">
           <span class="pill">العلامة · التسويق · النمو</span>
@@ -75,15 +73,15 @@
           <p class="hero__support">أشارك المؤسسين الطموحين والشركات الراسخة وخبراء القطاعات في تعزيز التمركز في السوق، وتطوير عروض عالية القيمة، وتحويل التسويق إلى محرّك نمو قابل للقياس.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="work-with-me.html">
+            <a class="btn btn--primary" href="index.html#work-with-me">
               اعمل معي
               <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="btn btn--secondary" href="selected-work.html">استكشف أعمالي</a>
           </div>
           <div class="hero__proof">
-            <div class="hero__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p>أكثر من 12 عامًا في صياغة العلامات عبر أكثر من 6 أسواق إقليمية</p>
+            <div class="hero__dots" id="hero-brand-dots" aria-hidden="true"></div>
+            <p>أكثر من 12 عامًا في صياغة العلامات عبر أكثر من 7 أسواق إقليمية</p>
           </div>
         </div>
 
@@ -99,7 +97,7 @@
             </div>
           </div>
 
-          <div class="hero__floats">
+          <div class="hero__floats" data-stagger>
             <aside class="float-card hero__float hero__float--years">
               <div class="float-card__label">الخبرة</div>
               <div class="float-card__value"><span data-count="12" data-suffix="+">0</span></div>
@@ -122,7 +120,7 @@
 
             <aside class="float-card hero__float hero__float--markets">
               <div class="float-card__label">الأسواق</div>
-              <div class="float-card__value"><span data-count="6" data-suffix="+">0</span></div>
+              <div class="float-card__value"><span data-count="7" data-suffix="+">0</span></div>
               <div class="float-card__label" style="margin-top:0.25rem;text-transform:none;letter-spacing:0">أسواق إقليمية</div>
             </aside>
           </div>
@@ -140,7 +138,7 @@
           <p class="section-copy">أكثر من عقد في تحويل تحديات الأعمال إلى فرص استراتيجية، بدمج ذكاء العلامة وخبرة التسويق والتفكير التجاري لدعم الأعمال في مراحل نمو مختلفة.</p>
         </div>
 
-        <div class="experience-counters" data-reveal>
+        <div class="experience-counters" data-reveal data-stagger>
           <article class="experience-counter">
             <div class="experience-counter__label">الخبرة</div>
             <div class="experience-counter__value"><span data-count="12" data-suffix="+">0</span></div>
@@ -150,132 +148,162 @@
             <div class="experience-counter__value"><span data-count="600" data-suffix="+">0</span></div>
           </article>
           <article class="experience-counter">
+            <div class="experience-counter__label">العملاء</div>
+            <div class="experience-counter__value"><span data-count="1200" data-suffix="+">0</span></div>
+          </article>
+          <article class="experience-counter">
             <div class="experience-counter__label">أعمل منذ</div>
             <div class="experience-counter__value"><span data-count="2014" data-suffix="" data-animate="false">2014</span></div>
           </article>
           <article class="experience-counter">
             <div class="experience-counter__label">الأسواق</div>
-            <div class="experience-counter__value"><span data-count="6" data-suffix="+">0</span></div>
+            <div class="experience-counter__value"><span data-count="7" data-suffix="+">0</span></div>
           </article>
         </div>
 
         <div class="experience-industries" data-reveal>
           <h3 class="experience-industries__title" id="industries-title">القطاعات التي عملت معها</h3>
 
-          <div class="industry-grid" aria-label="فئات القطاعات">
+          <div class="services-carousel industries-carousel" data-reveal aria-label="فئات القطاعات">
+            <button class="services-carousel__nav services-carousel__nav--prev" type="button" data-industries-prev aria-label="القطاعات السابقة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="services-carousel__viewport">
+              <div class="services-carousel__track industries-carousel__track" id="industries-carousel-track" data-stagger>
             <button class="industry-card" type="button" data-industry="ind.high-ticket">
               <span class="industry-card__inner">
                 <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">التعليم والعروض عالية القيمة</span>
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span class="industry-card__title">العلامات الشخصية والعروض عالية القيمة</span>
                 </span>
+                <!-- الوجه الخلفي للكارت (القطاعات الفرعية) — أزل التعليق لإرجاع الـ flip
                 <span class="industry-card__face industry-card__face--back">
                   <ul class="industry-card__sectors">
                     <li>المدربون</li>
                     <li>المستشارون</li>
-                    <li>التدريب</li>
+                    <li>الأطباء</li>
                     <li>العلامات الشخصية</li>
                   </ul>
                 </span>
-              </span>
-            </button>
-            <button class="industry-card" type="button" data-industry="ind.healthcare">
-              <span class="industry-card__inner">
-                <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">الرعاية الصحية والطبية</span>
-                </span>
-                <span class="industry-card__face industry-card__face--back">
-                  <ul class="industry-card__sectors">
-                    <li>المستشفيات</li>
-                    <li>العيادات</li>
-                    <li>منتجات الرعاية الصحية</li>
-                  </ul>
-                </span>
-              </span>
-            </button>
-            <button class="industry-card" type="button" data-industry="ind.real-estate">
-              <span class="industry-card__inner">
-                <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">العقارات والهندسة</span>
-                </span>
-                <span class="industry-card__face industry-card__face--back">
-                  <ul class="industry-card__sectors">
-                    <li>المطورون</li>
-                    <li>الإنشاءات</li>
-                    <li>العمارة</li>
-                    <li>التصميم الداخلي</li>
-                  </ul>
-                </span>
-              </span>
-            </button>
-            <button class="industry-card" type="button" data-industry="ind.retail">
-              <span class="industry-card__inner">
-                <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">التجزئة والعلامات الاستهلاكية</span>
-                </span>
-                <span class="industry-card__face industry-card__face--back">
-                  <ul class="industry-card__sectors">
-                    <li>السلع الاستهلاكية</li>
-                    <li>التجميل</li>
-                    <li>العناية بالبشرة</li>
-                    <li>التجارة الإلكترونية</li>
-                  </ul>
-                </span>
+                -->
               </span>
             </button>
             <button class="industry-card" type="button" data-industry="ind.corporate">
               <span class="industry-card__inner">
                 <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">الشركات وقطاع الأعمال</span>
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg>
+                  </span>
+                  <span class="industry-card__title">العلامات المؤسسية</span>
                 </span>
+                <!-- الوجه الخلفي للكارت (القطاعات الفرعية) — أزل التعليق لإرجاع الـ flip
                 <span class="industry-card__face industry-card__face--back">
                   <ul class="industry-card__sectors">
-                    <li>التصنيع</li>
-                    <li>الخدمات المهنية</li>
-                    <li>الأعمال الصناعية</li>
+                    <li>العلامات المؤسسية</li>
                   </ul>
                 </span>
+                -->
               </span>
             </button>
-            <button class="industry-card" type="button" data-industry="ind.digital">
+            <button class="industry-card" type="button" data-industry="ind.care-beauty">
               <span class="industry-card__inner">
                 <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">المنصات الرقمية</span>
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M5 16l.8 2.2L8 19l-2.2.8L5 22l-.8-2.2L2 19l2.2-.8L5 16z"/><path d="M19 13l.6 1.6L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6L19 13z"/></svg>
+                  </span>
+                  <span class="industry-card__title">علامات العناية والتجميل</span>
                 </span>
+                <!-- الوجه الخلفي للكارت (القطاعات الفرعية) — أزل التعليق لإرجاع الـ flip
                 <span class="industry-card__face industry-card__face--back">
                   <ul class="industry-card__sectors">
-                    <li>التطبيقات</li>
-                    <li>الأسواق الرقمية</li>
-                    <li>التكنولوجيا</li>
+                    <li>التجميل</li>
+                    <li>العناية بالبشرة</li>
+                    <li>السلع الاستهلاكية</li>
                   </ul>
                 </span>
+                -->
+              </span>
+            </button>
+            <button class="industry-card" type="button" data-industry="ind.healthcare">
+              <span class="industry-card__inner">
+                <span class="industry-card__face industry-card__face--front">
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v12"/><path d="M6 12h12"/><circle cx="12" cy="12" r="9"/></svg>
+                  </span>
+                  <span class="industry-card__title">الرعاية الصحية والمؤسسات الطبية</span>
+                </span>
+                <!-- الوجه الخلفي للكارت (القطاعات الفرعية) — أزل التعليق لإرجاع الـ flip
+                <span class="industry-card__face industry-card__face--back">
+                  <ul class="industry-card__sectors">
+                    <li>المستشفيات</li>
+                    <li>العيادات</li>
+                  </ul>
+                </span>
+                -->
+              </span>
+            </button>
+            <button class="industry-card" type="button" data-industry="ind.real-estate">
+              <span class="industry-card__inner">
+                <span class="industry-card__face industry-card__face--front">
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+                  </span>
+                  <span class="industry-card__title">العقارات والإنشاءات والهندسة</span>
+                </span>
+                <!-- الوجه الخلفي للكارت (القطاعات الفرعية) — أزل التعليق لإرجاع الـ flip
+                <span class="industry-card__face industry-card__face--back">
+                  <ul class="industry-card__sectors">
+                    <li>المطورون</li>
+                    <li>الإنشاءات</li>
+                    <li>التصميم الداخلي</li>
+                  </ul>
+                </span>
+                -->
               </span>
             </button>
             <button class="industry-card" type="button" data-industry="ind.government">
               <span class="industry-card__inner">
                 <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">الحكومة والقطاع العام</span>
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8h18L12 3z"/><path d="M5 8v10"/><path d="M9 8v10"/><path d="M15 8v10"/><path d="M19 8v10"/><path d="M3 18h18"/><path d="M2 21h20"/></svg>
+                  </span>
+                  <span class="industry-card__title">الجهات الحكومية والمنصات الرقمية</span>
                 </span>
+                <!-- الوجه الخلفي للكارت (القطاعات الفرعية) — أزل التعليق لإرجاع الـ flip
                 <span class="industry-card__face industry-card__face--back">
                   <ul class="industry-card__sectors">
-                    <li>المشاريع المؤسسية</li>
-                    <li>الخدمات الرقمية</li>
+                    <li>الجهات الحكومية</li>
+                    <li>المنصات الرقمية</li>
                   </ul>
                 </span>
+                -->
               </span>
             </button>
-            <button class="industry-card" type="button" data-industry="ind.media">
+            <button class="industry-card" type="button" data-industry="ind.startups">
               <span class="industry-card__inner">
                 <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">الإعلام والصناعات الإبداعية</span>
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13c4-2 6-6 7-10 4 5 5 8 5 12a5 5 0 0 1-10 0c0-1 .2-2.3.6-3.5"/><path d="M9 17c-2 1-4 3-4 3"/><path d="M15 17c2 1 4 3 4 3"/></svg>
+                  </span>
+                  <span class="industry-card__title">الشركات الناشئة</span>
                 </span>
+                <!-- الوجه الخلفي للكارت (القطاعات الفرعية) — أزل التعليق لإرجاع الـ flip
                 <span class="industry-card__face industry-card__face--back">
                   <ul class="industry-card__sectors">
-                    <li>وكالات التسويق</li>
-                    <li>الإعلام</li>
-                    <li>الخدمات الإبداعية</li>
+                    <li>التكنولوجيا</li>
+                    <li>الأسواق الرقمية</li>
+                    <li>الخدمات</li>
                   </ul>
                 </span>
+                -->
               </span>
+            </button>
+              </div>
+            </div>
+            <button class="services-carousel__nav services-carousel__nav--next" type="button" data-industries-next aria-label="القطاعات التالية">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
             </button>
           </div>
         </div>
@@ -322,42 +350,39 @@
           <h2 class="section-title" id="expertise-title">استراتيجية عبر كل بُعد من أبعاد <span class="accent">النمو</span></h2>
         </div>
 
-        <div class="expertise-grid">
-          <article class="expertise-card" data-reveal>
+        <div class="expertise-grid" data-reveal data-stagger>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/brand-strategy.png" alt="" /></div>
             <h3>استراتيجية العلامة والتمركز</h3>
             <p>بناء علامات مميزة، ومواقع سوقية تنافسية، وعروض قيمة مقنعة.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/marketing-strategy.png" alt="" /></div>
             <h3>استراتيجية التسويق وتطوير السوق</h3>
             <p>تصميم استراتيجيات متكاملة تربط أولويات العمل بفرص السوق.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/business-growth.png" alt="" /></div>
             <h3>نمو الأعمال والتطوير</h3>
             <p>تحديد فرص النمو، وتحسين النماذج التجارية، ودعم توسّع الأعمال.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/product-offer.png" alt="" /></div>
             <h3>تطوير المنتجات والعروض</h3>
             <p>تحويل الخبرة وقدرات العمل إلى عروض جاهزة للسوق وذات قيمة.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/sales-funnels.png" alt="" /></div>
             <h3>استحواذ العملاء ومسارات البيع</h3>
             <p>بناء أنظمة استحواذ تركّز على التحويل وتربط توليد الطلب بالإيرادات.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/digital-marketing.png" alt="" /></div>
             <h3>القيادة التسويقية الاستراتيجية</h3>
             <p>تقديم التوجيه الاستراتيجي، والإشراف على الحملات، وقيادة التنفيذ عبر الفرق.</p>
           </article>
         </div>
 
-        <p style="text-align:center;margin-top:2rem" data-reveal>
-          <a class="btn btn--secondary" href="expertise.html">استكشف الخبرات</a>
-        </p>
       </div>
     </section>
 
@@ -370,25 +395,24 @@
           <p class="section-copy">من تعزيز التمركز في السوق إلى تسريع استحواذ العملاء وتطوير فرص إيراد قابلة للتوسّع، تُصمَّم كل استراتيجية حول نتائج أعمال حقيقية.</p>
         </div>
 
-        <div class="impact-stats" data-reveal>
+        <div class="impact-stats" data-reveal data-stagger>
           <article class="impact-stat impact-stat--primary">
             <p class="impact-stat__value">
-              <span class="impact-stat__prefix">AED</span>
-              <span class="impact-stat__number" data-count="10">0</span><span class="impact-stat__unit">M</span>
+              <span class="impact-stat__prefix">$</span>
+              <span class="impact-stat__number" data-count="5">0</span><span class="impact-stat__unit">M</span>
             </p>
             <p class="impact-stat__label">إيرادات تحققت لعملائنا</p>
           </article>
           <article class="impact-stat">
             <p class="impact-stat__value">
-              <span class="impact-stat__prefix">حتى</span>
+              <span class="impact-stat__prefix">+</span>
               <span class="impact-stat__number" data-count="90">0</span><span class="impact-stat__unit">%</span>
             </p>
             <p class="impact-stat__label">تحسين جودة العملاء المحتملين</p>
           </article>
           <article class="impact-stat">
             <p class="impact-stat__value">
-              <span class="impact-stat__prefix">حتى</span>
-              <span class="impact-stat__number" data-count="9">0</span><span class="impact-stat__unit">x</span>
+              <span class="impact-stat__number" data-count="8.5">0</span><span class="impact-stat__unit">x</span>
             </p>
             <p class="impact-stat__label">العائد على الإنفاق الإعلاني</p>
           </article>
@@ -405,7 +429,7 @@
           <p class="section-copy">العمل عبر القطاعات صقل قدرتي على قراءة أنماط السوق، وكشف الفرص التنافسية، وتكييف استراتيجيات النمو مع نماذج أعمال مختلفة.</p>
         </div>
 
-        <ul class="industry-tags" data-reveal aria-label="القطاعات">
+        <ul class="industry-tags" data-reveal data-stagger aria-label="القطاعات">
           <li>العقارات والإنشاءات</li>
           <li>الرعاية الصحية والخدمات الطبية</li>
           <li>التدريب والاستشارات عالية القيمة</li>
@@ -434,83 +458,98 @@
           <h2 class="section-title" id="credentials-title">تفكير استراتيجي مدعوم بتعلّم <span class="accent">مستمر</span></h2>
         </div>
 
-        <div class="creds-strip" data-reveal>
-          <div class="creds-strip__header">
-            <span class="creds-strip__label">معتمدة من</span>
+        <div class="creds-strip" data-reveal="scale">
+          <div class="creds-group">
+            <div class="creds-badges">
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/google.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">معتمدة من Google</h3>
+                  <p class="cred-badge__issuer">شهادات التسويق والإعلان الرقمي من Google</p>
+                </div>
+              </article>
+
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/meta.png" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">معتمدة من Meta (Facebook)</h3>
+                  <ul class="cred-badge__list">
+                    <li>شهادات تسويق وإعلان Meta</li>
+                    <li>محترفة معتمدة في تخطيط الوسائط من Meta</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
           </div>
 
-          <div class="creds-badges">
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="../assets/certifications/logos/google.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">معتمدة من Google</h3>
-                <p class="cred-badge__issuer">شهادات التسويق والإعلان الرقمي من Google</p>
-              </div>
-            </article>
+          <div class="creds-group">
+            <div class="creds-strip__header">
+              <span class="creds-strip__label">المؤهلات المهنية</span>
+            </div>
+            <div class="creds-badges">
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/aast.png" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">ماجستير إدارة الأعمال (MBA) – الذكاء الاصطناعي</h3>
+                  <p class="cred-badge__issuer">الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري (AAST)</p>
+                </div>
+              </article>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="../assets/certifications/logos/meta.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">معتمدة من Meta (Facebook)</h3>
-                <p class="cred-badge__issuer">شهادات تسويق وإعلان Meta · محترفة معتمدة في تخطيط الوسائط من Meta</p>
-              </div>
-            </article>
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/uppsala.png" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">ماجستير مصغّر في إدارة الأعمال (MBA) – التسويق</h3>
+                  <p class="cred-badge__issuer">جامعة أوبسالا، السويد</p>
+                </div>
+              </article>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="../assets/certifications/logos/aast.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">ماجستير إدارة الأعمال (MBA) – الذكاء الاصطناعي</h3>
-                <p class="cred-badge__issuer">الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري</p>
-              </div>
-            </article>
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/harvard.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">تخصص التسويق العصبي</h3>
+                  <p class="cred-badge__issuer">جامعة هارفارد، الولايات المتحدة</p>
+                </div>
+              </article>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="../assets/certifications/logos/uppsala.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">ماجستير مصغّر في إدارة الأعمال (MBA) – التسويق</h3>
-                <p class="cred-badge__issuer">جامعة أوبسالا، السويد</p>
-              </div>
-            </article>
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/eslsca.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">محترفة إدارة المشاريع (PMP) – تدريب إدارة المشاريع</h3>
+                  <p class="cred-badge__issuer">جامعة إسلكا، مصر</p>
+                </div>
+              </article>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="../assets/certifications/logos/harvard.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">تخصص التسويق العصبي</h3>
-                <p class="cred-badge__issuer">جامعة هارفارد، الولايات المتحدة</p>
-              </div>
-            </article>
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/auc.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">دبلوم التسويق المهني</h3>
+                  <p class="cred-badge__issuer">الجامعة الأمريكية بالقاهرة (AUC)</p>
+                </div>
+              </article>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="../assets/certifications/logos/eslsca.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">محترفة إدارة المشاريع (PMP) – تدريب إدارة المشاريع</h3>
-                <p class="cred-badge__issuer">جامعة إسلكا، مصر</p>
-              </div>
-            </article>
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/google.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">محترفة تسويق معتمدة من Google</h3>
+                  <p class="cred-badge__issuer">Google</p>
+                </div>
+              </article>
+            </div>
+          </div>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="../assets/certifications/logos/auc.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">دبلوم التسويق المهني</h3>
-                <p class="cred-badge__issuer">الجامعة الأمريكية بالقاهرة (AUC)</p>
-              </div>
-            </article>
-
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="../assets/certifications/logos/google.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">محترفة تسويق معتمدة من Google</h3>
-                <p class="cred-badge__issuer">Google</p>
-              </div>
-            </article>
-
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="../assets/certifications/logos/facebook.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">مستشارة إعلام سابقة في Facebook</h3>
-                <p class="cred-badge__issuer">خبرة مهنية في التسويق الرقمي واستراتيجية الإعلان وحلول التسويق القائمة على الأداء.</p>
-              </div>
-            </article>
+          <div class="creds-group">
+            <div class="creds-strip__header">
+              <span class="creds-strip__label">الخبرة المهنية</span>
+            </div>
+            <div class="creds-badges">
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/facebook.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">مستشارة إعلام سابقة في Facebook</h3>
+                  <p class="cred-badge__issuer">خبرة مهنية في التسويق الرقمي واستراتيجية الإعلان وحلول التسويق القائمة على الأداء.</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
@@ -525,36 +564,77 @@
           <p class="section-copy">من الاستشارات الاستراتيجية المركّزة إلى تطوير التسويق الشامل والقيادة المستمرة، استكشف خدمات مخصّصة لحل تحديات الأعمال وتعزيز التمركز وفتح نمو مستدام.</p>
         </div>
 
-        <div class="services-preview">
-          <article class="service-preview-card" data-reveal>
-            <div class="service-preview-card__label">01 · استشارة فردية</div>
-            <h3>استشارة تسويق استراتيجية</h3>
-            <p>احصل على توجيه استراتيجي متخصص لمعالجة أبرز تحديات التسويق والأعمال لديك.</p>
-            <div class="service-preview-card__price">$60</div>
-          </article>
-          <article class="service-preview-card" data-reveal>
-            <div class="service-preview-card__label">02 · تعاون قائم على مشروع</div>
-            <h3>تطوير استراتيجية العلامة والتسويق</h3>
-            <p>ابنِ استراتيجية شاملة تربط علامتك وجهودك التسويقية وأهدافك التجارية.</p>
-            <div class="service-preview-card__price">$400</div>
-          </article>
-          <article class="service-preview-card" data-reveal>
-            <div class="service-preview-card__label">03 · شراكة استراتيجية شهرية</div>
-            <h3>شراكة مستمرة للتسويق والنمو</h3>
-            <p>احصل على دعم استراتيجي مستمر لقيادة مبادرات التسويق وتحسين الأداء وتسريع النمو.</p>
-            <div class="service-preview-card__price">$600/شهريًا</div>
-          </article>
-          <article class="service-preview-card" data-reveal>
-            <div class="service-preview-card__label">04 · شراكة على مستوى تنفيذي</div>
-            <h3>قيادة تسويقية جزئية</h3>
-            <p>أضف قيادة تسويقية استراتيجية رفيعة إلى عملك دون توظيف تنفيذي بدوام كامل.</p>
-            <div class="service-preview-card__price">$1,000</div>
-          </article>
+        <div class="services-carousel" data-reveal>
+          <button class="services-carousel__nav services-carousel__nav--prev" type="button" data-services-prev aria-label="الخدمات السابقة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="services-carousel__viewport">
+            <div class="services-carousel__track" id="services-carousel-track">
+              <article class="service-preview-card" data-service-preview="svc-consult" data-service-name="استشارة تسويق استراتيجية" data-service-price="60" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">01 · استشارة فردية</span>
+                <span class="service-preview-card__title">استشارة تسويق استراتيجية</span>
+                <span class="service-preview-card__copy">احصل على توجيه استراتيجي متخصص لمعالجة أبرز تحديات التسويق والأعمال لديك.</span>
+                <span class="service-preview-card__price">$60</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-strategy" data-service-name="تطوير استراتيجية العلامة والتسويق" data-service-price="400" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">02 · تعاون قائم على مشروع</span>
+                <span class="service-preview-card__title">تطوير استراتيجية العلامة والتسويق</span>
+                <span class="service-preview-card__copy">ابنِ استراتيجية شاملة تربط علامتك وجهودك التسويقية وأهدافك التجارية.</span>
+                <span class="service-preview-card__price">$400</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-retainer" data-service-name="شراكة مستمرة للتسويق والنمو" data-service-price="600" data-service-billing="month" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">03 · شراكة استراتيجية شهرية</span>
+                <span class="service-preview-card__title">شراكة مستمرة للتسويق والنمو</span>
+                <span class="service-preview-card__copy">احصل على دعم استراتيجي مستمر لقيادة مبادرات التسويق وتحسين الأداء وتسريع النمو.</span>
+                <span class="service-preview-card__price">$600/شهريًا</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-fractional" data-service-name="قيادة تسويقية جزئية" data-service-price="1000" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">04 · شراكة على مستوى تنفيذي</span>
+                <span class="service-preview-card__title">قيادة تسويقية جزئية</span>
+                <span class="service-preview-card__copy">أضف قيادة تسويقية استراتيجية رفيعة إلى عملك دون توظيف تنفيذي بدوام كامل.</span>
+                <span class="service-preview-card__price">$1,000</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-copy" data-service-name="كتابة مبيعات للعروض عالية القيمة" data-service-price="500" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">05 · الرسائل والتحويل</span>
+                <span class="service-preview-card__title">كتابة مبيعات للعروض عالية القيمة</span>
+                <span class="service-preview-card__copy">نصوص إقناع تركّز على التحويل لتموضع العروض المميزة، وتوضيح القيمة، ودفع العملاء المؤهلين نحو قرار الشراء.</span>
+                <span class="service-preview-card__price">$500</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-funnel" data-service-name="تطوير مسارات بيع عالية القيمة" data-service-price="1000" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">06 · استراتيجية وهيكل المسارات</span>
+                <span class="service-preview-card__title">تطوير مسارات بيع عالية القيمة</span>
+                <span class="service-preview-card__copy">مسارات استحواذ وتحويل مصممة لتحويل اهتمام الجمهور إلى عملاء محتملين مؤهلين ومكالمات محجوزة وفرص بيع عالية القيمة.</span>
+                <span class="service-preview-card__price">$1,000</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-ads" data-service-name="حملات إعلانية عالية القيمة" data-service-price="800" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">07 · تسويق الأداء</span>
+                <span class="service-preview-card__title">حملات إعلانية عالية القيمة</span>
+                <span class="service-preview-card__copy">حملات إعلانية استراتيجية لجذب العملاء المؤهلين وتوليد الطلب على العروض المميزة وتحسين أداء الاستحواذ.</span>
+                <span class="service-preview-card__price">$800</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-brand-ads" data-service-name="إعلان ونمو علامة الأعمال" data-service-price="800" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">08 · العلامة والأداء</span>
+                <span class="service-preview-card__title">إعلان ونمو علامة الأعمال</span>
+                <span class="service-preview-card__copy">حلول إعلانية متكاملة لتعزيز ظهور العلامة واستحواذ العملاء ودعم نمو أعمال قابل للقياس.</span>
+                <span class="service-preview-card__price">$800</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-offer" data-service-name="تطوير منتجات وعروض عالية القيمة" data-service-price="2000" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">09 · استراتيجية العرض</span>
+                <span class="service-preview-card__title">تطوير منتجات وعروض عالية القيمة</span>
+                <span class="service-preview-card__copy">حوّل الخبرة المهنية إلى عروض عالية القيمة مموضعة استراتيجيًا ومدعومة بمنظومة منتجات واضحة ورحلة عميل متكاملة.</span>
+                <span class="service-preview-card__price">$2,000</span>
+              </article>
+
+            </div>
+          </div>
+          <button class="services-carousel__nav services-carousel__nav--next" type="button" data-services-next aria-label="الخدمات التالية">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
         </div>
 
-        <p style="text-align:center;margin-top:2rem" data-reveal>
-          <a class="btn btn--primary" href="work-with-me.html">استكشف خدماتي</a>
-        </p>
+                <div class="services-carousel__cta" data-reveal data-services-cta>
+          <button class="btn btn--primary" type="button" data-services-checkout hidden>إتمام الطلب</button>
+        </div>
       </div>
     </section>
 
@@ -615,7 +695,7 @@
           </div>
         </aside>
 
-        <form class="contact-form" data-reveal id="contact-form" novalidate data-step="1">
+        <form class="contact-form" data-reveal id="contact-form" novalidate data-step="1" enctype="multipart/form-data">
           <p class="eyebrow">تواصل معنا · استفسارات الأعمال</p>
           <h3 style="font-size:1.8rem;margin-bottom:0.5rem">أخبرني عن عملك</h3>
           <p class="section-copy" style="margin-bottom:1.25rem">أكمل النموذج أدناه لأفهم عملك ودورك وكيف يمكنني دعم أهدافك بشكل أفضل.</p>
@@ -676,8 +756,8 @@
               </p>
               <div class="form-row">
                 <div class="field">
-                  <label for="businessEmail">* البريد الإلكتروني للعمل</label>
-                  <input id="businessEmail" name="businessEmail" type="email" required autocomplete="email" placeholder="name@company.com" />
+                  <label for="email">* البريد الإلكتروني</label>
+                  <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@email.com" />
                 </div>
                 <div class="field">
                   <label for="fullName">* الاسم الكامل</label>
@@ -687,11 +767,35 @@
               <div class="form-row">
                 <div class="field">
                   <label for="country">* الدولة</label>
-                  <input id="country" name="country" type="text" required autocomplete="country-name" placeholder="الدولة" />
+                  <div class="country-select" data-country-select>
+                    <input type="hidden" id="country" name="country" value="" required autocomplete="country-name" />
+                    <button class="country-select__toggle" type="button" data-country-toggle aria-haspopup="listbox" aria-expanded="false">
+                      <span data-country-label>اختاري الدولة</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="country-select__panel" data-country-panel hidden>
+                      <input class="country-select__search" type="search" data-country-search placeholder="ابحثي عن الدولة..." autocomplete="off" />
+                      <ul class="country-select__list" data-country-list role="listbox"></ul>
+                    </div>
+                  </div>
                 </div>
                 <div class="field">
                   <label for="phoneWhatsapp">* الهاتف / واتساب</label>
-                  <input id="phoneWhatsapp" name="phoneWhatsapp" type="tel" required autocomplete="tel" placeholder="+20..." />
+                  <div class="phone-input">
+                    <div class="phone-code" data-phone-code>
+                      <label class="visually-hidden" for="phoneCountryCode">كود الدولة</label>
+                      <input type="hidden" id="phoneCountryCode" name="phoneCountryCode" value="+20" required />
+                      <button class="phone-code__toggle" type="button" data-phone-code-toggle aria-haspopup="listbox" aria-expanded="false">
+                        <span data-phone-code-label>+20</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <div class="phone-code__panel" data-phone-code-panel hidden>
+                        <input class="phone-code__search" type="search" data-phone-code-search placeholder="ابحث عن الكود..." autocomplete="off" />
+                        <ul class="phone-code__list" data-phone-code-list role="listbox"></ul>
+                      </div>
+                    </div>
+                    <input id="phoneWhatsapp" name="phoneWhatsapp" type="tel" required autocomplete="tel-national" inputmode="tel" placeholder="1XXXXXXXXX" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -787,12 +891,23 @@
                 <label for="projectGoals">أخبرني عن مشروعك وأهدافك</label>
                 <textarea id="projectGoals" name="projectGoals" rows="5" placeholder="شارك تحديات عملك وأهدافك وما تسعى لتحقيقه"></textarea>
               </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="cvFile">السيرة الذاتية (CV)</label>
+                  <input id="cvFile" name="cv" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" data-max-mb="10" />
+                </div>
+                <div class="field">
+                  <label for="portfolioFile">البورتفوليو</label>
+                  <input id="portfolioFile" name="portfolio" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip" data-max-mb="10" />
+                </div>
+              </div>
+              <p class="form-file-note">مرفقات اختيارية. الحد الأقصى لحجم كل ملف: <strong>10MB</strong>. الصيغ المقبولة: PDF, DOC, DOCX, PNG, JPG, ZIP.</p>
             </div>
           </div>
 
           <div class="form-step-nav">
-            <button class="btn btn--secondary" type="button" data-step-prev hidden>رجوع</button>
-            <button class="btn btn--ink" type="button" data-step-next>متابعة</button>
+            <button class="btn btn--secondary" type="button" data-step-prev hidden>السابق</button>
+            <button class="btn btn--ink" type="button" data-step-next>التالي</button>
             <button class="btn btn--ink" type="submit" data-step-submit hidden>تجهيز طلب الخدمة</button>
           </div>
           <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
@@ -815,10 +930,9 @@
         <div>
           <h3>استكشف</h3>
           <a href="about.html">عنّي</a>
-          <a href="expertise.html">الخبرات</a>
+          <a href="#expertise">الخبرات</a>
           <a href="selected-work.html">أعمال مختارة</a>
-          <a href="insights.html">رؤى</a>
-          <a href="work-with-me.html">اعمل معي</a>
+          <a href="testimonials.html">شهادات</a>
         </div>
         <div>
           <h3>قانوني</h3>
@@ -830,7 +944,7 @@
           <h3>تواصل</h3>
           <a href="mailto:Sohaila.a.halim@gmail.com">البريد</a>
           <a href="https://www.linkedin.com/in/sohailahalim/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="work-with-me.html">اطلب خدمة</a>
+          <a href="index.html#contact">اطلب خدمة</a>
         </div>
       </div>
       <div class="site-footer__bottom">
@@ -840,13 +954,35 @@
     </div>
   </footer>
 
+  <div class="service-modal" id="service-modal" hidden>
+    <div class="service-modal__backdrop" data-service-close></div>
+    <div class="service-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+      <button class="service-modal__close" type="button" aria-label="إغلاق" data-service-close>&times;</button>
+      <p class="eyebrow service-modal__eyebrow" id="service-modal-label"></p>
+      <h3 class="service-modal__title" id="service-modal-title"></h3>
+      <p class="service-modal__summary" id="service-modal-summary"></p>
+      <p class="service-modal__includes-label" id="service-modal-includes-label">ما الذي يتضمنه</p>
+      <ul class="service-modal__list" id="service-modal-list"></ul>
+      <div class="service-modal__outcome" id="service-modal-outcome"></div>
+      <div class="service-modal__footer">
+        <span class="service-modal__price" id="service-modal-price"></span>
+        <button class="btn btn--primary" type="button" id="service-modal-cta" data-service-choose>اختيار</button>
+      </div>
+    </div>
+  </div>
+
   <div class="industry-modal" id="industry-modal" hidden>
     <div class="industry-modal__backdrop" data-industry-close></div>
     <div class="industry-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="industry-modal-title">
       <button class="industry-modal__close" type="button" aria-label="إغلاق" data-industry-close>&times;</button>
+      <p class="eyebrow industry-modal__eyebrow" id="industry-modal-title"></p>
+      <!-- كان لابل ثابت "القطاع" + عنوان منفصل — العنوان بقى في مكان الـ eyebrow
       <p class="eyebrow industry-modal__eyebrow">القطاع</p>
       <h3 class="industry-modal__title" id="industry-modal-title"></h3>
+      -->
+      <!-- فلاتر القطاعات الفرعية — أزل التعليق لإرجاعها
       <ul class="industry-modal__categories" id="industry-modal-categories"></ul>
+      -->
       <div class="industry-modal__logos" id="industry-modal-logos"></div>
     </div>
   </div>

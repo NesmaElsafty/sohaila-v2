@@ -1,0 +1,494 @@
+/* Creative motion layer — ambient graphics + richer entrances */
+
+.motion-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .motion-canvas__orb {
+  opacity: 0.16;
+}
+
+[data-theme="dark"] .motion-canvas__grid {
+  opacity: 0.08;
+}
+
+.motion-canvas__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.34;
+  mix-blend-mode: screen;
+  will-change: transform;
+  animation: motion-drift 18s ease-in-out infinite alternate;
+}
+
+.motion-canvas__orb--a {
+  width: min(42vw, 28rem);
+  height: min(42vw, 28rem);
+  top: -8%;
+  inset-inline-start: -6%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--fuchsia) 70%, transparent) 0%, transparent 70%);
+  animation-duration: 16s;
+}
+
+.motion-canvas__orb--b {
+  width: min(36vw, 24rem);
+  height: min(36vw, 24rem);
+  top: 38%;
+  inset-inline-end: -8%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lime) 65%, transparent) 0%, transparent 72%);
+  animation-duration: 22s;
+  animation-delay: -4s;
+}
+
+.motion-canvas__orb--c {
+  width: min(30vw, 20rem);
+  height: min(30vw, 20rem);
+  bottom: -10%;
+  inset-inline-start: 28%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--blush) 80%, transparent) 0%, transparent 70%);
+  animation-duration: 20s;
+  animation-delay: -8s;
+}
+
+.motion-canvas__grid {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--fuchsia) 28%, transparent) 1px, transparent 0);
+  background-size: 28px 28px;
+  opacity: 0.14;
+  mask-image: radial-gradient(circle at 50% 30%, #000 20%, transparent 72%);
+  animation: motion-grid 28s linear infinite;
+}
+
+[data-theme="light"] .motion-canvas__orb {
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}
+
+[data-theme="light"] .motion-canvas__grid {
+  opacity: 0.1;
+}
+
+@keyframes motion-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+  100% { transform: translate3d(-3%, 4%, 0) scale(0.96); }
+}
+
+@keyframes motion-grid {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(28px, 28px, 0); }
+}
+
+/* Richer scroll reveals */
+.js-motion [data-reveal],
+.js-motion [data-reveal="up"] {
+  filter: blur(8px);
+  transition:
+    opacity 820ms var(--ease),
+    transform 820ms var(--ease),
+    filter 820ms var(--ease);
+}
+
+.js-motion [data-reveal="clip"] {
+  transform: translate3d(0, 1.5rem, 0);
+  clip-path: inset(0 0 100% 0);
+}
+
+.js-motion [data-reveal].is-visible {
+  filter: blur(0);
+}
+
+.js-motion [data-reveal="clip"].is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Stagger children once parent (or ancestor reveal) is visible */
+.js-motion [data-stagger] > * {
+  opacity: 0;
+}
+
+.js-motion [data-stagger].is-visible > *,
+.js-motion .is-visible [data-stagger] > * {
+  animation: motion-rise 700ms var(--ease) both;
+}
+
+.js-motion [data-stagger].is-visible > *:nth-child(1),
+.js-motion .is-visible [data-stagger] > *:nth-child(1) { animation-delay: 40ms; }
+.js-motion [data-stagger].is-visible > *:nth-child(2),
+.js-motion .is-visible [data-stagger] > *:nth-child(2) { animation-delay: 100ms; }
+.js-motion [data-stagger].is-visible > *:nth-child(3),
+.js-motion .is-visible [data-stagger] > *:nth-child(3) { animation-delay: 160ms; }
+.js-motion [data-stagger].is-visible > *:nth-child(4),
+.js-motion .is-visible [data-stagger] > *:nth-child(4) { animation-delay: 220ms; }
+.js-motion [data-stagger].is-visible > *:nth-child(5),
+.js-motion .is-visible [data-stagger] > *:nth-child(5) { animation-delay: 280ms; }
+.js-motion [data-stagger].is-visible > *:nth-child(6),
+.js-motion .is-visible [data-stagger] > *:nth-child(6) { animation-delay: 340ms; }
+.js-motion [data-stagger].is-visible > *:nth-child(7),
+.js-motion .is-visible [data-stagger] > *:nth-child(7) { animation-delay: 400ms; }
+.js-motion [data-stagger].is-visible > *:nth-child(8),
+.js-motion .is-visible [data-stagger] > *:nth-child(8) { animation-delay: 460ms; }
+.js-motion [data-stagger].is-visible > *:nth-child(9),
+.js-motion .is-visible [data-stagger] > *:nth-child(9) { animation-delay: 520ms; }
+.js-motion [data-stagger].is-visible > *:nth-child(10),
+.js-motion .is-visible [data-stagger] > *:nth-child(10) { animation-delay: 580ms; }
+.js-motion [data-stagger].is-visible > *:nth-child(n + 11),
+.js-motion .is-visible [data-stagger] > *:nth-child(n + 11) { animation-delay: 640ms; }
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Accent word pulse underline (titles only) */
+.section-title .accent,
+.page-hero__title .accent,
+.hero__tagline-accent {
+  position: relative;
+  display: inline-block;
+}
+
+.js-motion .section-title .accent::after,
+.js-motion .page-hero__title .accent::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.08em;
+  height: 0.18em;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--lime), var(--fuchsia), var(--lime));
+  background-size: 200% 100%;
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: inline-start;
+  animation: accent-draw 1.1s var(--ease) 0.35s forwards, accent-flow 4.5s linear 1.4s infinite;
+}
+
+@keyframes accent-draw {
+  to { transform: scaleX(1); }
+}
+
+@keyframes accent-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+/* About / page hero energy */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: auto -10% -40% auto;
+  width: min(52vw, 28rem);
+  height: min(52vw, 28rem);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lime) 35%, transparent), transparent 70%);
+  filter: blur(8px);
+  animation: motion-drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto auto -8%;
+  width: min(42vw, 22rem);
+  height: min(42vw, 22rem);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--fuchsia) 40%, transparent), transparent 70%);
+  filter: blur(10px);
+  animation: motion-drift 18s ease-in-out infinite alternate-reverse;
+  pointer-events: none;
+}
+
+.page-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Stats float + glow */
+.about-stats .stat-card {
+  animation: stat-float 5.2s ease-in-out infinite;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.about-stats .stat-card:nth-child(2) { animation-delay: 0.6s; }
+.about-stats .stat-card:nth-child(3) { animation-delay: 1.2s; }
+
+.about-stats .stat-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--fuchsia) 22%, transparent);
+}
+
+@keyframes stat-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Expertise tiles */
+.about-expertise__item {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.about-expertise__item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    color-mix(in srgb, var(--lime) 18%, transparent) 45%,
+    color-mix(in srgb, var(--fuchsia) 22%, transparent) 58%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.about-expertise__item:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--fuchsia) 40%, var(--line));
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--fuchsia) 14%, transparent);
+}
+
+.about-expertise__item:hover::before {
+  opacity: 1;
+  animation: glass-shimmer 1.2s var(--ease) infinite;
+}
+
+/* Cred badges cascade polish */
+.creds-badges .cred-badge {
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.js-motion .creds-strip.is-visible .cred-badge {
+  animation: motion-rise 680ms var(--ease) both;
+}
+
+.js-motion .creds-strip.is-visible .creds-group:nth-child(1) .cred-badge:nth-child(1) { animation-delay: 80ms; }
+.js-motion .creds-strip.is-visible .creds-group:nth-child(1) .cred-badge:nth-child(2) { animation-delay: 140ms; }
+.js-motion .creds-strip.is-visible .creds-group:nth-child(2) .cred-badge:nth-child(1) { animation-delay: 200ms; }
+.js-motion .creds-strip.is-visible .creds-group:nth-child(2) .cred-badge:nth-child(2) { animation-delay: 260ms; }
+.js-motion .creds-strip.is-visible .creds-group:nth-child(2) .cred-badge:nth-child(3) { animation-delay: 320ms; }
+.js-motion .creds-strip.is-visible .creds-group:nth-child(2) .cred-badge:nth-child(4) { animation-delay: 380ms; }
+.js-motion .creds-strip.is-visible .creds-group:nth-child(2) .cred-badge:nth-child(5) { animation-delay: 440ms; }
+.js-motion .creds-strip.is-visible .creds-group:nth-child(2) .cred-badge:nth-child(6) { animation-delay: 500ms; }
+.js-motion .creds-strip.is-visible .creds-group:nth-child(3) .cred-badge:nth-child(1) { animation-delay: 560ms; }
+
+/* —— Home hero motion graphics —— */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__motion {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__grid,
+.hero__floats {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__motion-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.42;
+  animation: motion-drift 14s ease-in-out infinite alternate;
+}
+
+.hero__motion-orb--a {
+  width: min(48vw, 26rem);
+  height: min(48vw, 26rem);
+  top: 8%;
+  inset-inline-end: -8%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--fuchsia) 55%, transparent), transparent 70%);
+}
+
+.hero__motion-orb--b {
+  width: min(40vw, 22rem);
+  height: min(40vw, 22rem);
+  bottom: 5%;
+  inset-inline-start: -6%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lime) 50%, transparent), transparent 70%);
+  animation-duration: 18s;
+  animation-delay: -3s;
+}
+
+.hero__motion-ring {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 18%;
+  width: min(34vw, 20rem);
+  height: min(34vw, 20rem);
+  border: 1.5px solid color-mix(in srgb, var(--lime) 45%, transparent);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  animation: hero-ring 12s linear infinite;
+  opacity: 0.55;
+}
+
+.hero__motion-ring::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--fuchsia) 50%, transparent);
+  animation: hero-ring 18s linear infinite reverse;
+}
+
+@keyframes hero-ring {
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+[data-theme="light"] .hero__motion-orb {
+  opacity: 0.28;
+}
+
+/* Experience counters rise + hover lift */
+.experience-counter {
+  transition: transform 380ms var(--ease), box-shadow 380ms var(--ease);
+}
+
+.experience-counter:hover {
+  transform: translateY(-6px);
+}
+
+/* Expertise / impact / tags / services home polish */
+.expertise-card,
+.impact-stat,
+.industry-tags li,
+.industry-card {
+  transition:
+    transform 380ms var(--ease),
+    border-color 380ms var(--ease),
+    box-shadow 380ms var(--ease),
+    background-color 380ms var(--ease);
+}
+
+.expertise-card:hover,
+.impact-stat:hover {
+  transform: translateY(-6px);
+}
+
+.industry-tags li:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: color-mix(in srgb, var(--fuchsia) 40%, var(--line));
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--fuchsia) 12%, transparent);
+}
+
+.js-motion .services-carousel.is-visible .service-preview-card {
+  animation: motion-rise 700ms var(--ease) both;
+}
+
+.js-motion .services-carousel.is-visible .service-preview-card:nth-child(1) { animation-delay: 60ms; }
+.js-motion .services-carousel.is-visible .service-preview-card:nth-child(2) { animation-delay: 120ms; }
+.js-motion .services-carousel.is-visible .service-preview-card:nth-child(3) { animation-delay: 180ms; }
+.js-motion .services-carousel.is-visible .service-preview-card:nth-child(4) { animation-delay: 240ms; }
+.js-motion .services-carousel.is-visible .service-preview-card:nth-child(5) { animation-delay: 300ms; }
+.js-motion .services-carousel.is-visible .service-preview-card:nth-child(6) { animation-delay: 360ms; }
+.js-motion .services-carousel.is-visible .service-preview-card:nth-child(7) { animation-delay: 420ms; }
+.js-motion .services-carousel.is-visible .service-preview-card:nth-child(8) { animation-delay: 480ms; }
+.js-motion .services-carousel.is-visible .service-preview-card:nth-child(9) { animation-delay: 540ms; }
+
+/* Service cards / preview cards motion */
+.service-preview-card,
+.service-card {
+  transition:
+    transform 420ms var(--ease),
+    border-color 420ms var(--ease),
+    box-shadow 420ms var(--ease),
+    background-color 420ms var(--ease);
+}
+
+.service-preview-card:hover .service-preview-card__price,
+.service-card:hover .service-card__price {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.service-preview-card__price,
+.service-card__price {
+  transition: transform 320ms var(--ease);
+}
+
+/* Section divider spark line */
+.section > .container > .section-head[data-reveal].is-visible .section-title::after {
+  content: "";
+  display: block;
+  width: min(7rem, 28%);
+  height: 3px;
+  margin-top: 0.85rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--lime), var(--fuchsia));
+  transform-origin: inline-start;
+  animation: accent-draw 0.9s var(--ease) both;
+}
+
+.credentials__head .section-title::after,
+.section-head[style*="text-align:center"] .section-title::after,
+.credentials__head.is-visible .section-title::after {
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-canvas,
+  .page-hero::before,
+  .page-hero::after,
+  .hero__motion-orb,
+  .hero__motion-ring,
+  .hero__motion-ring::before,
+  .js-motion .section-title .accent::after,
+  .js-motion .page-hero__title .accent::after,
+  .about-stats .stat-card,
+  .js-motion [data-stagger].is-visible > *,
+  .js-motion .is-visible [data-stagger] > *,
+  .js-motion .creds-strip.is-visible .cred-badge,
+  .js-motion .services-carousel.is-visible .service-preview-card {
+    animation: none !important;
+  }
+
+  .js-motion [data-stagger] > * {
+    opacity: 1;
+  }
+
+  .js-motion [data-reveal],
+  .js-motion [data-reveal="up"] {
+    filter: none;
+  }
+}

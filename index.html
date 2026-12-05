@@ -29,9 +29,8 @@
       <nav class="nav" aria-label="Primary">
         <a class="nav__link" href="index.html" aria-current="page">Home</a>
         <a class="nav__link" href="about.html">About</a>
-        <a class="nav__link" href="expertise.html">Expertise</a>
-        <a class="nav__link" href="selected-work.html">Selected Work</a>
-        <a class="nav__link" href="insights.html">Insights</a>
+        <a class="nav__link" href="#expertise">Expertise</a>
+        <a class="nav__link" href="testimonials.html">Testimonials</a>
       </nav>
 
       <div class="header-actions">
@@ -43,7 +42,7 @@
         <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
         </button>
-        <a class="btn btn--primary" href="work-with-me.html">Work With Me</a>
+        <a class="btn btn--primary" href="index.html#work-with-me">Work With Me</a>
         <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -54,15 +53,14 @@
   <nav class="mobile-nav" id="mobile-nav" hidden>
     <a href="index.html" aria-current="page">Home</a>
     <a href="about.html">About</a>
-    <a href="expertise.html">Expertise</a>
-    <a href="selected-work.html">Selected Work</a>
-    <a href="insights.html">Insights</a>
-    <a href="work-with-me.html">Work With Me</a>
+    <a href="#expertise">Expertise</a>
+    <a href="testimonials.html">Testimonials</a>
   </nav>
 
   <main id="main">
     <!-- Section 01 — Hero -->
-    <section class="hero section" id="home-hero" aria-labelledby="hero-brand">
+    <section class="hero section has-motion-field" id="home-hero" aria-labelledby="hero-brand">
+      <div class="hero__motion" aria-hidden="true"><span class="hero__motion-orb hero__motion-orb--a"></span><span class="hero__motion-orb hero__motion-orb--b"></span><span class="hero__motion-ring"></span></div>
       <div class="container hero__grid">
         <div class="hero__copy" data-reveal="left" style="--reveal-delay: 60ms">
           <span class="pill">Brand · Marketing · Growth</span>
@@ -77,15 +75,15 @@
             business growth.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="work-with-me.html">
+            <a class="btn btn--primary" href="index.html#work-with-me">
               Work With Me
               <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="btn btn--secondary" href="selected-work.html">Explore My Work</a>
           </div>
           <div class="hero__proof">
-            <div class="hero__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p>12+ years shaping brands across 6+ regional markets</p>
+            <div class="hero__dots" id="hero-brand-dots" aria-hidden="true"></div>
+            <p>12+ years shaping brands across 7+ regional markets</p>
           </div>
         </div>
 
@@ -101,7 +99,7 @@
             </div>
           </div>
 
-          <div class="hero__floats">
+          <div class="hero__floats" data-stagger>
             <aside class="float-card hero__float hero__float--years">
               <div class="float-card__label">Experience</div>
               <div class="float-card__value"><span data-count="12" data-suffix="+">0</span></div>
@@ -124,7 +122,7 @@
 
             <aside class="float-card hero__float hero__float--markets">
               <div class="float-card__label">Markets</div>
-              <div class="float-card__value"><span data-count="6" data-suffix="+">0</span></div>
+              <div class="float-card__value"><span data-count="7" data-suffix="+">0</span></div>
               <div class="float-card__label" style="margin-top:0.25rem;text-transform:none;letter-spacing:0">Regional Markets</div>
             </aside>
           </div>
@@ -142,7 +140,7 @@
           <p class="section-copy">Over a decade of transforming business challenges into strategic opportunities, combining brand intelligence, marketing expertise, and commercial thinking to support businesses at different stages of growth.</p>
         </div>
 
-        <div class="experience-counters" data-reveal>
+        <div class="experience-counters" data-reveal data-stagger>
           <article class="experience-counter">
             <div class="experience-counter__label">Experience</div>
             <div class="experience-counter__value"><span data-count="12" data-suffix="+">0</span></div>
@@ -152,132 +150,162 @@
             <div class="experience-counter__value"><span data-count="600" data-suffix="+">0</span></div>
           </article>
           <article class="experience-counter">
+            <div class="experience-counter__label">Clients</div>
+            <div class="experience-counter__value"><span data-count="1200" data-suffix="+">0</span></div>
+          </article>
+          <article class="experience-counter">
             <div class="experience-counter__label">Working Since</div>
             <div class="experience-counter__value"><span data-count="2014" data-suffix="" data-animate="false">2014</span></div>
           </article>
           <article class="experience-counter">
             <div class="experience-counter__label">Markets</div>
-            <div class="experience-counter__value"><span data-count="6" data-suffix="+">0</span></div>
+            <div class="experience-counter__value"><span data-count="7" data-suffix="+">0</span></div>
           </article>
         </div>
 
         <div class="experience-industries" data-reveal>
           <h3 class="experience-industries__title" id="industries-title">Industries I've Worked Across</h3>
 
-          <div class="industry-grid" aria-label="Industry categories">
+          <div class="services-carousel industries-carousel" data-reveal aria-label="Industry categories">
+            <button class="services-carousel__nav services-carousel__nav--prev" type="button" data-industries-prev aria-label="Previous industries">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="services-carousel__viewport">
+              <div class="services-carousel__track industries-carousel__track" id="industries-carousel-track" data-stagger>
             <button class="industry-card" type="button" data-industry="ind.high-ticket">
               <span class="industry-card__inner">
                 <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">High-Ticket &amp; Education</span>
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span class="industry-card__title">Personal Brands &amp; High-Ticket</span>
                 </span>
+                <!-- Card flip back (subcategories) — uncomment to restore hover flip
                 <span class="industry-card__face industry-card__face--back">
                   <ul class="industry-card__sectors">
                     <li>Coaches</li>
                     <li>Consultants</li>
-                    <li>Training</li>
+                    <li>Doctors</li>
                     <li>Personal Brands</li>
                   </ul>
                 </span>
-              </span>
-            </button>
-            <button class="industry-card" type="button" data-industry="ind.healthcare">
-              <span class="industry-card__inner">
-                <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">Healthcare &amp; Medical</span>
-                </span>
-                <span class="industry-card__face industry-card__face--back">
-                  <ul class="industry-card__sectors">
-                    <li>Hospitals</li>
-                    <li>Clinics</li>
-                    <li>Healthcare Products</li>
-                  </ul>
-                </span>
-              </span>
-            </button>
-            <button class="industry-card" type="button" data-industry="ind.real-estate">
-              <span class="industry-card__inner">
-                <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">Real Estate &amp; Engineering</span>
-                </span>
-                <span class="industry-card__face industry-card__face--back">
-                  <ul class="industry-card__sectors">
-                    <li>Developers</li>
-                    <li>Construction</li>
-                    <li>Architecture</li>
-                    <li>Interior Design</li>
-                  </ul>
-                </span>
-              </span>
-            </button>
-            <button class="industry-card" type="button" data-industry="ind.retail">
-              <span class="industry-card__inner">
-                <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">Retail &amp; Consumer Brands</span>
-                </span>
-                <span class="industry-card__face industry-card__face--back">
-                  <ul class="industry-card__sectors">
-                    <li>FMCG</li>
-                    <li>Beauty</li>
-                    <li>Skincare</li>
-                    <li>E-commerce</li>
-                  </ul>
-                </span>
+                -->
               </span>
             </button>
             <button class="industry-card" type="button" data-industry="ind.corporate">
               <span class="industry-card__inner">
                 <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">Corporate &amp; B2B</span>
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg>
+                  </span>
+                  <span class="industry-card__title">Corporate Brands</span>
                 </span>
+                <!-- Card flip back (subcategories) — uncomment to restore hover flip
                 <span class="industry-card__face industry-card__face--back">
                   <ul class="industry-card__sectors">
-                    <li>Manufacturing</li>
-                    <li>Professional Services</li>
-                    <li>Industrial Businesses</li>
+                    <li>Corporate Brands</li>
                   </ul>
                 </span>
+                -->
               </span>
             </button>
-            <button class="industry-card" type="button" data-industry="ind.digital">
+            <button class="industry-card" type="button" data-industry="ind.care-beauty">
               <span class="industry-card__inner">
                 <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">Digital Platforms</span>
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M5 16l.8 2.2L8 19l-2.2.8L5 22l-.8-2.2L2 19l2.2-.8L5 16z"/><path d="M19 13l.6 1.6L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6L19 13z"/></svg>
+                  </span>
+                  <span class="industry-card__title">Care &amp; Beauty Brands</span>
                 </span>
+                <!-- Card flip back (subcategories) — uncomment to restore hover flip
                 <span class="industry-card__face industry-card__face--back">
                   <ul class="industry-card__sectors">
-                    <li>Apps</li>
-                    <li>Marketplaces</li>
-                    <li>Technology</li>
+                    <li>Beauty</li>
+                    <li>Skincare</li>
+                    <li>FMCG</li>
                   </ul>
                 </span>
+                -->
+              </span>
+            </button>
+            <button class="industry-card" type="button" data-industry="ind.healthcare">
+              <span class="industry-card__inner">
+                <span class="industry-card__face industry-card__face--front">
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v12"/><path d="M6 12h12"/><circle cx="12" cy="12" r="9"/></svg>
+                  </span>
+                  <span class="industry-card__title">Healthcare &amp; Medical Institutions</span>
+                </span>
+                <!-- Card flip back (subcategories) — uncomment to restore hover flip
+                <span class="industry-card__face industry-card__face--back">
+                  <ul class="industry-card__sectors">
+                    <li>Hospitals</li>
+                    <li>Clinics</li>
+                  </ul>
+                </span>
+                -->
+              </span>
+            </button>
+            <button class="industry-card" type="button" data-industry="ind.real-estate">
+              <span class="industry-card__inner">
+                <span class="industry-card__face industry-card__face--front">
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+                  </span>
+                  <span class="industry-card__title">Real Estate, Construction &amp; Engineering</span>
+                </span>
+                <!-- Card flip back (subcategories) — uncomment to restore hover flip
+                <span class="industry-card__face industry-card__face--back">
+                  <ul class="industry-card__sectors">
+                    <li>Developers</li>
+                    <li>Construction</li>
+                    <li>Interior Design</li>
+                  </ul>
+                </span>
+                -->
               </span>
             </button>
             <button class="industry-card" type="button" data-industry="ind.government">
               <span class="industry-card__inner">
                 <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">Government &amp; Public Sector</span>
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8h18L12 3z"/><path d="M5 8v10"/><path d="M9 8v10"/><path d="M15 8v10"/><path d="M19 8v10"/><path d="M3 18h18"/><path d="M2 21h20"/></svg>
+                  </span>
+                  <span class="industry-card__title">Government Entities &amp; Digital Platforms</span>
                 </span>
+                <!-- Card flip back (subcategories) — uncomment to restore hover flip
                 <span class="industry-card__face industry-card__face--back">
                   <ul class="industry-card__sectors">
-                    <li>Institutional Projects</li>
-                    <li>Digital Services</li>
+                    <li>Government Entities</li>
+                    <li>Digital Platforms</li>
                   </ul>
                 </span>
+                -->
               </span>
             </button>
-            <button class="industry-card" type="button" data-industry="ind.media">
+            <button class="industry-card" type="button" data-industry="ind.startups">
               <span class="industry-card__inner">
                 <span class="industry-card__face industry-card__face--front">
-                  <span class="industry-card__title">Media &amp; Creative Industries</span>
+                  <span class="industry-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13c4-2 6-6 7-10 4 5 5 8 5 12a5 5 0 0 1-10 0c0-1 .2-2.3.6-3.5"/><path d="M9 17c-2 1-4 3-4 3"/><path d="M15 17c2 1 4 3 4 3"/></svg>
+                  </span>
+                  <span class="industry-card__title">Start-ups</span>
                 </span>
+                <!-- Card flip back (subcategories) — uncomment to restore hover flip
                 <span class="industry-card__face industry-card__face--back">
                   <ul class="industry-card__sectors">
-                    <li>Marketing Agencies</li>
-                    <li>Media</li>
-                    <li>Creative Services</li>
+                    <li>Technology</li>
+                    <li>Marketplaces</li>
+                    <li>Services</li>
                   </ul>
                 </span>
+                -->
               </span>
+            </button>
+              </div>
+            </div>
+            <button class="services-carousel__nav services-carousel__nav--next" type="button" data-industries-next aria-label="Next industries">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
             </button>
           </div>
         </div>
@@ -324,42 +352,39 @@
           <h2 class="section-title" id="expertise-title">Strategy Across Every Dimension of <span class="accent">Growth</span></h2>
         </div>
 
-        <div class="expertise-grid">
-          <article class="expertise-card" data-reveal>
+        <div class="expertise-grid" data-reveal data-stagger>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="assets/case-studies/expertise/brand-strategy.png" alt="" /></div>
             <h3>Brand Strategy &amp; Positioning</h3>
             <p>Building distinctive brands, competitive market positions, and compelling value propositions.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="assets/case-studies/expertise/marketing-strategy.png" alt="" /></div>
             <h3>Marketing Strategy &amp; Market Development</h3>
             <p>Designing integrated strategies that connect business priorities with market opportunities.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="assets/case-studies/expertise/business-growth.png" alt="" /></div>
             <h3>Business Growth &amp; Development</h3>
             <p>Identifying growth opportunities, optimizing commercial models, and supporting business expansion.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="assets/case-studies/expertise/product-offer.png" alt="" /></div>
             <h3>Product &amp; Offer Development</h3>
             <p>Transforming expertise and business capabilities into valuable, market-ready offers.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="assets/case-studies/expertise/sales-funnels.png" alt="" /></div>
             <h3>Customer Acquisition &amp; Sales Funnels</h3>
             <p>Building conversion-focused acquisition systems that connect demand generation with revenue.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <div class="expertise-card__icon"><img src="assets/case-studies/expertise/digital-marketing.png" alt="" /></div>
             <h3>Strategic Marketing Leadership</h3>
             <p>Providing strategic direction, campaign oversight, and cross-functional execution leadership.</p>
           </article>
         </div>
 
-        <p style="text-align:center;margin-top:2rem" data-reveal>
-          <a class="btn btn--secondary" href="expertise.html">Explore Expertise</a>
-        </p>
       </div>
     </section>
 
@@ -372,25 +397,24 @@
           <p class="section-copy">From strengthening market positioning to accelerating customer acquisition and developing scalable revenue opportunities, every strategy is designed around meaningful business outcomes.</p>
         </div>
 
-        <div class="impact-stats" data-reveal>
+        <div class="impact-stats" data-reveal data-stagger>
           <article class="impact-stat impact-stat--primary">
             <p class="impact-stat__value">
-              <span class="impact-stat__prefix">AED</span>
-              <span class="impact-stat__number" data-count="10">0</span><span class="impact-stat__unit">M</span>
+              <span class="impact-stat__prefix">$</span>
+              <span class="impact-stat__number" data-count="5">0</span><span class="impact-stat__unit">M</span>
             </p>
             <p class="impact-stat__label">Revenue generated for our clients</p>
           </article>
           <article class="impact-stat">
             <p class="impact-stat__value">
-              <span class="impact-stat__prefix">Up to</span>
+              <span class="impact-stat__prefix">+</span>
               <span class="impact-stat__number" data-count="90">0</span><span class="impact-stat__unit">%</span>
             </p>
             <p class="impact-stat__label">Lead quality improvement</p>
           </article>
           <article class="impact-stat">
             <p class="impact-stat__value">
-              <span class="impact-stat__prefix">Up to</span>
-              <span class="impact-stat__number" data-count="9">0</span><span class="impact-stat__unit">x</span>
+              <span class="impact-stat__number" data-count="8.5">0</span><span class="impact-stat__unit">x</span>
             </p>
             <p class="impact-stat__label">Return on ad spend</p>
           </article>
@@ -407,7 +431,7 @@
           <p class="section-copy">Working across industries has shaped my ability to recognize market patterns, uncover competitive opportunities, and adapt growth strategies to different business models.</p>
         </div>
 
-        <ul class="industry-tags" data-reveal aria-label="Industries">
+        <ul class="industry-tags" data-reveal data-stagger aria-label="Industries">
           <li>Real Estate &amp; Construction</li>
           <li>Healthcare &amp; Medical Services</li>
           <li>High-Ticket Coaching &amp; Consulting</li>
@@ -436,83 +460,98 @@
           <h2 class="section-title" id="credentials-title">Strategic Thinking Backed by Continuous <span class="accent">Learning</span></h2>
         </div>
 
-        <div class="creds-strip" data-reveal>
-          <div class="creds-strip__header">
-            <span class="creds-strip__label">Certified By</span>
+        <div class="creds-strip" data-reveal="scale">
+          <div class="creds-group">
+            <div class="creds-badges">
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="assets/certifications/logos/google.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">Google Certified</h3>
+                  <p class="cred-badge__issuer">Google Digital Marketing &amp; Advertising Certifications</p>
+                </div>
+              </article>
+
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="assets/certifications/logos/meta.png" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">Meta (Facebook) Certified</h3>
+                  <ul class="cred-badge__list">
+                    <li>Meta Marketing &amp; Advertising Certifications</li>
+                    <li>Meta Certified Media Planning Professional</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
           </div>
 
-          <div class="creds-badges">
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="assets/certifications/logos/google.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">Google Certified</h3>
-                <p class="cred-badge__issuer">Google Digital Marketing &amp; Advertising Certifications</p>
-              </div>
-            </article>
+          <div class="creds-group">
+            <div class="creds-strip__header">
+              <span class="creds-strip__label">Professional Qualifications</span>
+            </div>
+            <div class="creds-badges">
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="assets/certifications/logos/aast.png" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">Master of Business Administration (MBA) – AI</h3>
+                  <p class="cred-badge__issuer">AAST Arab Academy for Science, Technology, and Maritime Transport</p>
+                </div>
+              </article>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="assets/certifications/logos/meta.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">Meta (Facebook) Certified</h3>
-                <p class="cred-badge__issuer">Meta Marketing &amp; Advertising Certifications · Meta Certified Media Planning Professional</p>
-              </div>
-            </article>
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="assets/certifications/logos/uppsala.png" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">Mini Master of Business Administration (MBA) – Marketing</h3>
+                  <p class="cred-badge__issuer">Uppsala University, Sweden</p>
+                </div>
+              </article>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="assets/certifications/logos/aast.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">Master of Business Administration (MBA) – AI</h3>
-                <p class="cred-badge__issuer">AAST Arab Academy for Science, Technology, and Maritime Transport</p>
-              </div>
-            </article>
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="assets/certifications/logos/harvard.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">Neuromarketing Specialization</h3>
+                  <p class="cred-badge__issuer">Harvard University, USA</p>
+                </div>
+              </article>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="assets/certifications/logos/uppsala.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">Mini Master of Business Administration (MBA) – Marketing</h3>
-                <p class="cred-badge__issuer">Uppsala University, Sweden</p>
-              </div>
-            </article>
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="assets/certifications/logos/eslsca.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">Project Management Professional (PMP) – Project Management Training</h3>
+                  <p class="cred-badge__issuer">ESLSCA University, Egypt</p>
+                </div>
+              </article>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="assets/certifications/logos/harvard.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">Neuromarketing Specialization</h3>
-                <p class="cred-badge__issuer">Harvard University, USA</p>
-              </div>
-            </article>
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="assets/certifications/logos/auc.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">Professional Marketing Diploma</h3>
+                  <p class="cred-badge__issuer">The American University in Cairo (AUC)</p>
+                </div>
+              </article>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="assets/certifications/logos/eslsca.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">Project Management Professional (PMP) – Project Management Training</h3>
-                <p class="cred-badge__issuer">ESLSCA University, Egypt</p>
-              </div>
-            </article>
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="assets/certifications/logos/google.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">Google Certified Marketing Professional</h3>
+                  <p class="cred-badge__issuer">Google</p>
+                </div>
+              </article>
+            </div>
+          </div>
 
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="assets/certifications/logos/auc.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">Professional Marketing Diploma</h3>
-                <p class="cred-badge__issuer">The American University in Cairo (AUC)</p>
-              </div>
-            </article>
-
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="assets/certifications/logos/google.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">Google Certified Marketing Professional</h3>
-                <p class="cred-badge__issuer">Google</p>
-              </div>
-            </article>
-
-            <article class="cred-badge">
-              <div class="cred-badge__icon"><img src="assets/certifications/logos/facebook.svg" alt="" width="40" height="40" /></div>
-              <div class="cred-badge__body">
-                <h3 class="cred-badge__title">Former Media Consultant at Facebook</h3>
-                <p class="cred-badge__issuer">Professional experience in digital marketing, advertising strategy, and performance-driven marketing solutions.</p>
-              </div>
-            </article>
+          <div class="creds-group">
+            <div class="creds-strip__header">
+              <span class="creds-strip__label">Professional Experience</span>
+            </div>
+            <div class="creds-badges">
+              <article class="cred-badge">
+                <div class="cred-badge__icon"><img src="assets/certifications/logos/facebook.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__body">
+                  <h3 class="cred-badge__title">Former Media Consultant at Facebook</h3>
+                  <p class="cred-badge__issuer">Professional experience in digital marketing, advertising strategy, and performance-driven marketing solutions.</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
@@ -527,36 +566,77 @@
           <p class="section-copy">From focused strategic consultations to comprehensive marketing development and ongoing leadership, explore tailored services designed to solve business challenges, strengthen market positioning, and unlock sustainable growth.</p>
         </div>
 
-        <div class="services-preview">
-          <article class="service-preview-card" data-reveal>
-            <div class="service-preview-card__label">01 · One-to-One Advisory</div>
-            <h3>Strategic Marketing Consultation</h3>
-            <p>Get expert strategic direction to address your most pressing marketing and business challenges.</p>
-            <div class="service-preview-card__price">$60</div>
-          </article>
-          <article class="service-preview-card" data-reveal>
-            <div class="service-preview-card__label">02 · Project-Based Engagement</div>
-            <h3>Brand &amp; Marketing Strategy Development</h3>
-            <p>Build a comprehensive strategy that connects your brand, marketing efforts, and commercial objectives.</p>
-            <div class="service-preview-card__price">$400</div>
-          </article>
-          <article class="service-preview-card" data-reveal>
-            <div class="service-preview-card__label">03 · Monthly Strategic Retainer</div>
-            <h3>Ongoing Marketing &amp; Growth Partnership</h3>
-            <p>Access continuous strategic support to lead marketing initiatives, optimize performance, and accelerate growth.</p>
-            <div class="service-preview-card__price">$600/month</div>
-          </article>
-          <article class="service-preview-card" data-reveal>
-            <div class="service-preview-card__label">04 · Executive-Level Partnership</div>
-            <h3>Fractional Marketing Leadership</h3>
-            <p>Bring senior-level strategic marketing leadership into your business without hiring a full-time executive.</p>
-            <div class="service-preview-card__price">$1,000</div>
-          </article>
+        <div class="services-carousel" data-reveal>
+          <button class="services-carousel__nav services-carousel__nav--prev" type="button" data-services-prev aria-label="Previous services">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="services-carousel__viewport">
+            <div class="services-carousel__track" id="services-carousel-track">
+              <article class="service-preview-card" data-service-preview="svc-consult" data-service-name="Strategic Marketing Consultation" data-service-price="60" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">01 · One-to-One Advisory</span>
+                <span class="service-preview-card__title">Strategic Marketing Consultation</span>
+                <span class="service-preview-card__copy">Get expert strategic direction to address your most pressing marketing and business challenges.</span>
+                <span class="service-preview-card__price">$60</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-strategy" data-service-name="Brand &amp; Marketing Strategy Development" data-service-price="400" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">02 · Project-Based Engagement</span>
+                <span class="service-preview-card__title">Brand &amp; Marketing Strategy Development</span>
+                <span class="service-preview-card__copy">Build a comprehensive strategy that connects your brand, marketing efforts, and commercial objectives.</span>
+                <span class="service-preview-card__price">$400</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-retainer" data-service-name="Ongoing Marketing &amp; Growth Partnership" data-service-price="600" data-service-billing="month" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">03 · Monthly Strategic Retainer</span>
+                <span class="service-preview-card__title">Ongoing Marketing &amp; Growth Partnership</span>
+                <span class="service-preview-card__copy">Access continuous strategic support to lead marketing initiatives, optimize performance, and accelerate growth.</span>
+                <span class="service-preview-card__price">$600/month</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-fractional" data-service-name="Fractional Marketing Leadership" data-service-price="1000" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">04 · Executive-Level Partnership</span>
+                <span class="service-preview-card__title">Fractional Marketing Leadership</span>
+                <span class="service-preview-card__copy">Bring senior-level strategic marketing leadership into your business without hiring a full-time executive.</span>
+                <span class="service-preview-card__price">$1,000</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-copy" data-service-name="High-Ticket Sales Copywriting" data-service-price="500" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">05 · Messaging &amp; Conversion</span>
+                <span class="service-preview-card__title">High-Ticket Sales Copywriting</span>
+                <span class="service-preview-card__copy">Persuasive, conversion-focused copy designed to position premium offers, communicate value, and drive qualified prospects toward purchase decisions.</span>
+                <span class="service-preview-card__price">$500</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-funnel" data-service-name="High-Ticket Funnel Development" data-service-price="1000" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">06 · Funnel Strategy &amp; Architecture</span>
+                <span class="service-preview-card__title">High-Ticket Funnel Development</span>
+                <span class="service-preview-card__copy">Strategic customer acquisition and conversion funnels designed to turn audience interest into qualified leads, booked calls, and high-value sales opportunities.</span>
+                <span class="service-preview-card__price">$1,000</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-ads" data-service-name="High-Ticket Advertising Campaigns" data-service-price="800" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">07 · Performance Marketing</span>
+                <span class="service-preview-card__title">High-Ticket Advertising Campaigns</span>
+                <span class="service-preview-card__copy">Strategic advertising campaigns built to attract qualified prospects, generate demand for premium offers, and optimize acquisition performance.</span>
+                <span class="service-preview-card__price">$800</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-brand-ads" data-service-name="Business Brand Advertising &amp; Growth" data-service-price="800" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">08 · Brand &amp; Performance</span>
+                <span class="service-preview-card__title">Business Brand Advertising &amp; Growth</span>
+                <span class="service-preview-card__copy">Integrated advertising solutions designed to strengthen brand visibility, acquire customers, and support measurable business growth.</span>
+                <span class="service-preview-card__price">$800</span>
+              </article>
+              <article class="service-preview-card" data-service-preview="svc-offer" data-service-name="High-Ticket Product &amp; Offer Development" data-service-price="2000" data-service-billing="once" tabindex="0" role="button" aria-pressed="false">
+                <span class="service-preview-card__label">09 · Offer Strategy</span>
+                <span class="service-preview-card__title">High-Ticket Product &amp; Offer Development</span>
+                <span class="service-preview-card__copy">Transform professional expertise into strategically positioned, high-value offers supported by a clear product ecosystem and customer journey.</span>
+                <span class="service-preview-card__price">$2,000</span>
+              </article>
+
+            </div>
+          </div>
+          <button class="services-carousel__nav services-carousel__nav--next" type="button" data-services-next aria-label="Next services">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
         </div>
 
-        <p style="text-align:center;margin-top:2rem" data-reveal>
-          <a class="btn btn--primary" href="work-with-me.html">Explore My Services</a>
-        </p>
+                <div class="services-carousel__cta" data-reveal data-services-cta>
+          <button class="btn btn--primary" type="button" data-services-checkout hidden>Checkout</button>
+        </div>
       </div>
     </section>
 
@@ -617,7 +697,7 @@
           </div>
         </aside>
 
-        <form class="contact-form" data-reveal id="contact-form" novalidate data-step="1">
+        <form class="contact-form" data-reveal id="contact-form" novalidate data-step="1" enctype="multipart/form-data">
           <p class="eyebrow">GET IN TOUCH · BUSINESS INQUIRIES</p>
           <h3 style="font-size:1.8rem;margin-bottom:0.5rem">Tell Me About Your Business</h3>
           <p class="section-copy" style="margin-bottom:1.25rem">Complete the form below so I can better understand your business, your role, and how I can support your goals.</p>
@@ -678,8 +758,8 @@
               </p>
               <div class="form-row">
                 <div class="field">
-                  <label for="businessEmail">* Business Email</label>
-                  <input id="businessEmail" name="businessEmail" type="email" required autocomplete="email" placeholder="name@company.com" />
+                  <label for="email">* Email</label>
+                  <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@email.com" />
                 </div>
                 <div class="field">
                   <label for="fullName">* Full Name</label>
@@ -689,11 +769,35 @@
               <div class="form-row">
                 <div class="field">
                   <label for="country">* Country</label>
-                  <input id="country" name="country" type="text" required autocomplete="country-name" placeholder="Country" />
+                  <div class="country-select" data-country-select>
+                    <input type="hidden" id="country" name="country" value="" required autocomplete="country-name" />
+                    <button class="country-select__toggle" type="button" data-country-toggle aria-haspopup="listbox" aria-expanded="false">
+                      <span data-country-label>Select country</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="country-select__panel" data-country-panel hidden>
+                      <input class="country-select__search" type="search" data-country-search placeholder="Search country..." autocomplete="off" />
+                      <ul class="country-select__list" data-country-list role="listbox"></ul>
+                    </div>
+                  </div>
                 </div>
                 <div class="field">
                   <label for="phoneWhatsapp">* Phone / WhatsApp</label>
-                  <input id="phoneWhatsapp" name="phoneWhatsapp" type="tel" required autocomplete="tel" placeholder="+20..." />
+                  <div class="phone-input">
+                    <div class="phone-code" data-phone-code>
+                      <label class="visually-hidden" for="phoneCountryCode">Country code</label>
+                      <input type="hidden" id="phoneCountryCode" name="phoneCountryCode" value="+20" required />
+                      <button class="phone-code__toggle" type="button" data-phone-code-toggle aria-haspopup="listbox" aria-expanded="false">
+                        <span data-phone-code-label>+20</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <div class="phone-code__panel" data-phone-code-panel hidden>
+                        <input class="phone-code__search" type="search" data-phone-code-search placeholder="Search code..." autocomplete="off" />
+                        <ul class="phone-code__list" data-phone-code-list role="listbox"></ul>
+                      </div>
+                    </div>
+                    <input id="phoneWhatsapp" name="phoneWhatsapp" type="tel" required autocomplete="tel-national" inputmode="tel" placeholder="1XXXXXXXXX" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -789,12 +893,23 @@
                 <label for="projectGoals">Tell Me About Your Project &amp; Goals</label>
                 <textarea id="projectGoals" name="projectGoals" rows="5" placeholder="Share your business challenges, objectives, and what you're looking to achieve"></textarea>
               </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="cvFile">CV</label>
+                  <input id="cvFile" name="cv" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" data-max-mb="10" />
+                </div>
+                <div class="field">
+                  <label for="portfolioFile">Portfolio</label>
+                  <input id="portfolioFile" name="portfolio" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip" data-max-mb="10" />
+                </div>
+              </div>
+              <p class="form-file-note">Optional attachments. Max size per file: <strong>10MB</strong>. Accepted: PDF, DOC, DOCX, PNG, JPG, ZIP.</p>
             </div>
           </div>
 
           <div class="form-step-nav">
-            <button class="btn btn--secondary" type="button" data-step-prev hidden>Back</button>
-            <button class="btn btn--ink" type="button" data-step-next>Continue</button>
+            <button class="btn btn--secondary" type="button" data-step-prev hidden>Previous</button>
+            <button class="btn btn--ink" type="button" data-step-next>Next</button>
             <button class="btn btn--ink" type="submit" data-step-submit hidden>Prepare Service Request</button>
           </div>
           <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
@@ -819,8 +934,7 @@
           <a href="about.html">About</a>
           <a href="expertise.html">Expertise</a>
           <a href="selected-work.html">Selected Work</a>
-          <a href="insights.html">Insights</a>
-          <a href="work-with-me.html">Work With Me</a>
+          <a href="testimonials.html">Testimonials</a>
         </div>
         <div>
           <h3>Legal</h3>
@@ -832,7 +946,7 @@
           <h3>Contact</h3>
           <a href="mailto:Sohaila.a.halim@gmail.com">Email</a>
           <a href="https://www.linkedin.com/in/sohailahalim/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="work-with-me.html">Request a Service</a>
+          <a href="index.html#contact">Request a Service</a>
         </div>
       </div>
       <div class="site-footer__bottom">
@@ -842,13 +956,35 @@
     </div>
   </footer>
 
+  <div class="service-modal" id="service-modal" hidden>
+    <div class="service-modal__backdrop" data-service-close></div>
+    <div class="service-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+      <button class="service-modal__close" type="button" aria-label="Close" data-service-close>&times;</button>
+      <p class="eyebrow service-modal__eyebrow" id="service-modal-label"></p>
+      <h3 class="service-modal__title" id="service-modal-title"></h3>
+      <p class="service-modal__summary" id="service-modal-summary"></p>
+      <p class="service-modal__includes-label" id="service-modal-includes-label">What's Included</p>
+      <ul class="service-modal__list" id="service-modal-list"></ul>
+      <div class="service-modal__outcome" id="service-modal-outcome"></div>
+      <div class="service-modal__footer">
+        <span class="service-modal__price" id="service-modal-price"></span>
+        <button class="btn btn--primary" type="button" id="service-modal-cta" data-service-choose>Choose</button>
+      </div>
+    </div>
+  </div>
+
   <div class="industry-modal" id="industry-modal" hidden>
     <div class="industry-modal__backdrop" data-industry-close></div>
     <div class="industry-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="industry-modal-title">
       <button class="industry-modal__close" type="button" aria-label="Close" data-industry-close>&times;</button>
+      <p class="eyebrow industry-modal__eyebrow" id="industry-modal-title"></p>
+      <!-- Was static "Industry" label + separate title — title now fills the eyebrow slot
       <p class="eyebrow industry-modal__eyebrow">Industry</p>
       <h3 class="industry-modal__title" id="industry-modal-title"></h3>
+      -->
+      <!-- Subcategory filters — uncomment to restore
       <ul class="industry-modal__categories" id="industry-modal-categories"></ul>
+      -->
       <div class="industry-modal__logos" id="industry-modal-logos"></div>
     </div>
   </div>
