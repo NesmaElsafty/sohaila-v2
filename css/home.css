@@ -3456,30 +3456,6 @@
     background: var(--surface-soft) !important;
   }
 
-  .logo-wall {
-    overflow: visible;
-    mask-image: none;
-    padding-block: 0.4rem;
-  }
-
-  .logo-track,
-  .logo-track--reverse,
-  [dir="rtl"] .logo-track,
-  [dir="rtl"] .logo-track--reverse {
-    animation: none !important;
-    transform: none !important;
-    width: 100%;
-    max-width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem 1rem;
-  }
-
-  .logo-item {
-    width: 58px;
-    height: 58px;
-  }
-
   .float-card,
   .experience-counter,
   .industry-card__face,

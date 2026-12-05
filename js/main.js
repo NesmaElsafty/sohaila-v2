@@ -1321,16 +1321,13 @@
   };
 
   const logoMarkup = (items) => {
-    let unique = dedupeLogos(items);
-    // Mobile: fewer logos, no duplicate marquee strip (cuts DOM + GPU animation cost)
-    if (isMobilePerf) unique = unique.slice(0, 16);
+    const unique = dedupeLogos(items);
     const markup = unique
       .map(
         ([name, src]) =>
           `<div class="logo-item"><img src="${asset(src)}" alt="${name}" loading="lazy" decoding="async" width="120" height="48" /></div>`
       )
       .join("");
-    if (isMobilePerf) return markup;
     // Second copy is for seamless infinite scroll only (CSS translates -50%)
     return markup + markup;
   };
@@ -1344,27 +1341,10 @@
   ];
 
   if (logoTrack) {
-    if (isMobilePerf) {
-      // Tiny static grid only — no marquee duplicate strip
-      const sample = dedupeLogos([...consumerBrandLogos, ...remainingTrustedLogos]).slice(0, 10);
-      logoTrack.classList.add("logo-track--static");
-      logoTrack.innerHTML = sample
-        .map(
-          ([name, src]) =>
-            `<div class="logo-item"><img src="${asset(src)}" alt="${name}" loading="lazy" decoding="async" width="72" height="72" /></div>`
-        )
-        .join("");
-      if (logoTrackAlt) {
-        logoTrackAlt.innerHTML = "";
-        logoTrackAlt.setAttribute("hidden", "");
-        const wall = logoTrackAlt.closest(".logo-wall");
-        if (wall) wall.setAttribute("hidden", "");
-      }
-    } else {
-      logoTrack.innerHTML = logoMarkup(consumerBrandLogos);
-      if (logoTrackAlt) logoTrackAlt.innerHTML = logoMarkup(remainingTrustedLogos);
-    }
-  } else if (logoTrackAlt && !isMobilePerf) {
+    logoTrack.innerHTML = logoMarkup(consumerBrandLogos);
+  }
+
+  if (logoTrackAlt) {
     logoTrackAlt.innerHTML = logoMarkup(remainingTrustedLogos);
   }
 
