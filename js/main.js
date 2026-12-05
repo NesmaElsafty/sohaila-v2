@@ -2007,6 +2007,28 @@
       });
     });
 
+    const ensureHidden = (name, value) => {
+      let input = form.querySelector(`input[data-fs-field="${name}"]`);
+      if (!input) {
+        input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.setAttribute("data-fs-field", name);
+        form.appendChild(input);
+      }
+      input.name = name;
+      input.value = value;
+      return input;
+    };
+
+    const detachName = (selector) => {
+      const el = form.querySelector(selector);
+      if (el && el.name) {
+        el.setAttribute("data-fs-original-name", el.name);
+        el.removeAttribute("name");
+      }
+    };
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       for (let step = 1; step <= totalSteps; step += 1) {
@@ -2035,7 +2057,58 @@
       const phoneLocal = String(data.get("phoneWhatsapp") || "").trim().replace(/\s+/g, " ");
       const phoneFull = `${phoneCode} ${phoneLocal}`.trim();
 
-      // Rebuild FormData for multipart (files + cleaned fields)
+      const cvFile = data.get("cv");
+      const portfolioFile = data.get("portfolio");
+      const hasCv = cvFile instanceof File && cvFile.size > 0;
+      const hasPortfolio = portfolioFile instanceof File && portfolioFile.size > 0;
+      const filesTotal = (hasCv ? cvFile.size : 0) + (hasPortfolio ? portfolioFile.size : 0);
+      if (filesTotal > 10 * 1024 * 1024) {
+        goToStep(4);
+        setStatus(
+          isAr
+            ? "إجمالي المرفقات يجب ألا يتجاوز 10MB."
+            : "Combined attachments must be 10MB or less.",
+          "error"
+        );
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = isAr ? "جارٍ الإرسال..." : "Sending...";
+      }
+      setStatus(isAr ? "جارٍ إرسال طلبك..." : "Sending your request...", "pending");
+
+      // FormSubmit AJAX drops file attachments — use classic multipart POST when files exist
+      if (hasCv || hasPortfolio) {
+        const thankYouUrl = new URL(`${assetPrefix}thank-you.html`, window.location.href).href;
+        ensureHidden("_subject", "Website Inquiry — Sohaila Halim");
+        ensureHidden("_template", "table");
+        ensureHidden("_captcha", "false");
+        ensureHidden("_next", thankYouUrl);
+        ensureHidden("_replyto", String(data.get("email") || ""));
+        ensureHidden("businessType", businessType);
+        ensureHidden("businessRole", businessRole);
+        ensureHidden("serviceInterest", serviceInterest);
+        ensureHidden("phoneWhatsapp", phoneFull);
+        ensureHidden("projectGoals", goals);
+
+        detachName("#businessType");
+        detachName("#businessRole");
+        detachName("#serviceInterest");
+        detachName("#phoneWhatsapp");
+        detachName("#businessTypeOther");
+        detachName("#businessRoleOther");
+        detachName("#projectGoals");
+        detachName("#selectedServicesSummary");
+
+        form.setAttribute("action", `https://formsubmit.co/${inquiryEmail}`);
+        form.setAttribute("method", "POST");
+        form.setAttribute("enctype", "multipart/form-data");
+        HTMLFormElement.prototype.submit.call(form);
+        return;
+      }
+
       const payload = new FormData();
       payload.append("_subject", "Website Inquiry — Sohaila Halim");
       payload.append("_template", "table");
@@ -2053,19 +2126,6 @@
       payload.append("projectGoals", goals);
       payload.append("_replyto", String(data.get("email") || ""));
 
-      const cvFile = data.get("cv");
-      const portfolioFile = data.get("portfolio");
-      if (cvFile instanceof File && cvFile.size > 0) payload.append("cv", cvFile, cvFile.name);
-      if (portfolioFile instanceof File && portfolioFile.size > 0) {
-        payload.append("portfolio", portfolioFile, portfolioFile.name);
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = isAr ? "جارٍ الإرسال..." : "Sending...";
-      }
-      setStatus(isAr ? "جارٍ إرسال طلبك..." : "Sending your request...", "pending");
-
       try {
         const response = await fetch(`https://formsubmit.co/ajax/${inquiryEmail}`, {
           method: "POST",
@@ -2075,8 +2135,25 @@
           body: payload,
         });
         const result = await response.json().catch(() => ({}));
+        const resultMessage = String(result.message || result.error || "");
+        const needsActivation = /activate form|activation|confirm your email/i.test(resultMessage);
+
+        if (needsActivation) {
+          setStatus(
+            isAr
+              ? "النموذج يحتاج تفعيلًا لمرة واحدة. افتحي بريد nesmaelsaftysm@gmail.com واضغطي رابط Activate Form، ثم أعيدي الإرسال."
+              : "This form needs a one-time activation. Open the inbox for nesmaelsaftysm@gmail.com, click the “Activate Form” link, then submit again.",
+            "pending"
+          );
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = isAr ? "تجهيز طلب الخدمة" : "Prepare Service Request";
+          }
+          return;
+        }
+
         if (!response.ok || result.success === "false" || result.success === false) {
-          throw new Error(result.message || "Unable to send the request.");
+          throw new Error(resultMessage || "Unable to send the request.");
         }
         window.location.href = `${assetPrefix}thank-you.html`;
       } catch (error) {
