@@ -198,8 +198,19 @@
   margin: 0;
   padding: 0.45rem 0.55rem;
   border-radius: 12px;
+  opacity: 1;
   will-change: transform;
   animation: float-card 4.8s ease-in-out infinite;
+}
+
+/* Keep floats visible with the portrait; don't leave them stuck at opacity 0 */
+.js-motion .hero__visual:not(.is-visible) .hero__float {
+  opacity: 0;
+  animation: none;
+}
+
+.js-motion .hero__visual.is-visible .hero__float {
+  opacity: 1;
 }
 
 .hero .float-card.hero__float--years {
@@ -2746,13 +2757,6 @@
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-}
-
-.form-file-note {
-  margin: -0.25rem 0 0.85rem;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--ink-muted);
 }
 
 .field select {

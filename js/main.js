@@ -1976,73 +1976,11 @@
       statusEl.classList.toggle("is-pending", type === "pending");
     };
 
-    const fileInputs = [...form.querySelectorAll('input[type="file"][data-max-mb]')];
-
-    const validateFileInput = (input) => {
-      const file = input.files?.[0];
-      if (!file) {
-        input.setCustomValidity("");
-        return true;
-      }
-      const maxMb = Number(input.getAttribute("data-max-mb") || 10);
-      const maxBytes = maxMb * 1024 * 1024;
-      if (file.size > maxBytes) {
-        input.setCustomValidity(
-          isAr
-            ? `حجم الملف أكبر من ${maxMb}MB. اختاري ملفًا أصغر.`
-            : `File is larger than ${maxMb}MB. Please choose a smaller file.`
-        );
-        return false;
-      }
-      input.setCustomValidity("");
-      return true;
-    };
-
-    fileInputs.forEach((input) => {
-      input.addEventListener("change", () => {
-        if (!validateFileInput(input)) {
-          input.reportValidity();
-          input.value = "";
-        }
-      });
-    });
-
-    const ensureHidden = (name, value) => {
-      let input = form.querySelector(`input[data-fs-field="${name}"]`);
-      if (!input) {
-        input = document.createElement("input");
-        input.type = "hidden";
-        input.name = name;
-        input.setAttribute("data-fs-field", name);
-        form.appendChild(input);
-      }
-      input.name = name;
-      input.value = value;
-      return input;
-    };
-
-    const detachName = (selector) => {
-      const el = form.querySelector(selector);
-      if (el && el.name) {
-        el.setAttribute("data-fs-original-name", el.name);
-        el.removeAttribute("name");
-      }
-    };
-
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       for (let step = 1; step <= totalSteps; step += 1) {
         goToStep(step, { focus: false });
         if (!validateStep(step)) return;
-      }
-
-      for (const input of fileInputs) {
-        if (!validateFileInput(input)) {
-          goToStep(4);
-          input.reportValidity();
-          input.focus();
-          return;
-        }
       }
 
       const data = new FormData(form);
@@ -2056,58 +1994,6 @@
       const phoneCode = String(data.get("phoneCountryCode") || "").trim();
       const phoneLocal = String(data.get("phoneWhatsapp") || "").trim().replace(/\s+/g, " ");
       const phoneFull = `${phoneCode} ${phoneLocal}`.trim();
-
-      const cvFile = data.get("cv");
-      const portfolioFile = data.get("portfolio");
-      const hasCv = cvFile instanceof File && cvFile.size > 0;
-      const hasPortfolio = portfolioFile instanceof File && portfolioFile.size > 0;
-      const filesTotal = (hasCv ? cvFile.size : 0) + (hasPortfolio ? portfolioFile.size : 0);
-      if (filesTotal > 10 * 1024 * 1024) {
-        goToStep(4);
-        setStatus(
-          isAr
-            ? "إجمالي المرفقات يجب ألا يتجاوز 10MB."
-            : "Combined attachments must be 10MB or less.",
-          "error"
-        );
-        return;
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = isAr ? "جارٍ الإرسال..." : "Sending...";
-      }
-      setStatus(isAr ? "جارٍ إرسال طلبك..." : "Sending your request...", "pending");
-
-      // FormSubmit AJAX drops file attachments — use classic multipart POST when files exist
-      if (hasCv || hasPortfolio) {
-        const thankYouUrl = new URL(`${assetPrefix}thank-you.html`, window.location.href).href;
-        ensureHidden("_subject", "Website Inquiry — Sohaila Halim");
-        ensureHidden("_template", "table");
-        ensureHidden("_captcha", "false");
-        ensureHidden("_next", thankYouUrl);
-        ensureHidden("_replyto", String(data.get("email") || ""));
-        ensureHidden("businessType", businessType);
-        ensureHidden("businessRole", businessRole);
-        ensureHidden("serviceInterest", serviceInterest);
-        ensureHidden("phoneWhatsapp", phoneFull);
-        ensureHidden("projectGoals", goals);
-
-        detachName("#businessType");
-        detachName("#businessRole");
-        detachName("#serviceInterest");
-        detachName("#phoneWhatsapp");
-        detachName("#businessTypeOther");
-        detachName("#businessRoleOther");
-        detachName("#projectGoals");
-        detachName("#selectedServicesSummary");
-
-        form.setAttribute("action", `https://formsubmit.co/${inquiryEmail}`);
-        form.setAttribute("method", "POST");
-        form.setAttribute("enctype", "multipart/form-data");
-        HTMLFormElement.prototype.submit.call(form);
-        return;
-      }
 
       const payload = new FormData();
       payload.append("_subject", "Website Inquiry — Sohaila Halim");
@@ -2125,6 +2011,12 @@
       payload.append("serviceInterest", serviceInterest);
       payload.append("projectGoals", goals);
       payload.append("_replyto", String(data.get("email") || ""));
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = isAr ? "جارٍ الإرسال..." : "Sending...";
+      }
+      setStatus(isAr ? "جارٍ إرسال طلبك..." : "Sending your request...", "pending");
 
       try {
         const response = await fetch(`https://formsubmit.co/ajax/${inquiryEmail}`, {
