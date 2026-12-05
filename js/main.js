@@ -3,13 +3,18 @@
   const asset = (path) => `${assetPrefix}${path}`;
   const isAr = assetPrefix === "../" || document.documentElement.lang === "ar";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobilePerf =
+    window.matchMedia("(max-width: 900px)").matches ||
+    (window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 1200) ||
+    (typeof navigator !== "undefined" && navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
   document.documentElement.classList.toggle("js-motion", true);
+  document.documentElement.classList.toggle("is-mobile-perf", isMobilePerf);
   if (!document.body.classList.contains("js-motion")) {
     document.body.classList.add("js-motion");
   }
 
-  /* Ambient motion graphic canvas (sitewide) */
-  if (!reducedMotion && !document.querySelector(".motion-canvas")) {
+  /* Ambient motion graphic canvas (sitewide) — skip on mobile for performance */
+  if (!reducedMotion && !isMobilePerf && !document.querySelector(".motion-canvas")) {
     const canvas = document.createElement("div");
     canvas.className = "motion-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -120,7 +125,7 @@
 
     const runGalaxy = (canvas) => {
       stopGalaxy();
-      if (!canvas || reducedMotion) return;
+      if (!canvas || reducedMotion || isMobilePerf) return;
       if (document.documentElement.getAttribute("data-theme") !== "dark") return;
       const ctx = canvas.getContext("2d");
       const resize = () => {
@@ -180,16 +185,20 @@
       document.body.classList.add("is-loading");
       el.classList.add("is-booting");
       el.setAttribute("aria-busy", "true");
+
+      // Mobile: skip animated loader entirely — biggest startup hitch
+      if (reducedMotion || isMobilePerf) {
+        if (wrap) {
+          wrap.innerHTML = `<img class="page-transition__logo" src="${LOGO}" alt="" width="372" height="233" />`;
+        }
+        window.setTimeout(finish, isMobilePerf ? 60 : 180);
+        return;
+      }
+
       runGalaxy(canvas);
 
       if (!wrap) {
         finish();
-        return;
-      }
-
-      if (reducedMotion) {
-        wrap.innerHTML = `<img class="page-transition__logo" src="${LOGO}" alt="" width="372" height="233" />`;
-        window.setTimeout(finish, 180);
         return;
       }
 
@@ -443,9 +452,13 @@
   };
   syncLogos();
 
-  /* Dark-mode galaxy particle field (network + mouse repel) */
+  /* Dark-mode galaxy particle field (network + mouse repel) — desktop only */
   const galaxy = (() => {
-    if (reducedMotion) return { sync() {} };
+    if (reducedMotion || isMobilePerf) {
+      const existing = document.getElementById("galaxy-canvas");
+      if (existing) existing.remove();
+      return { sync() {} };
+    }
 
     let canvas = document.getElementById("galaxy-canvas");
     if (!canvas) {
@@ -455,10 +468,11 @@
       document.body.prepend(canvas);
     }
 
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     const points = [];
     let raf = 0;
     let running = false;
+    let frame = 0;
     const colors = ["#ed0c65", "#b5d334", "#fff5f8", "#ff6aa0"];
     let pointer = { x: -9999, y: -9999 };
 
@@ -469,7 +483,7 @@
 
     const seed = () => {
       points.length = 0;
-      const count = Math.min(110, Math.floor((window.innerWidth * window.innerHeight) / 12000));
+      const count = Math.min(70, Math.floor((window.innerWidth * window.innerHeight) / 18000));
       for (let i = 0; i < count; i += 1) {
         points.push({
           x: Math.random() * window.innerWidth,
@@ -486,15 +500,22 @@
 
     const draw = () => {
       if (!running) return;
+      frame += 1;
+      // Skip alternate frames when tab is busy / large screens still ok at ~30fps feel
+      if (frame % 2 === 0) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Soft cursor bloom
-      const bloom = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 180);
-      bloom.addColorStop(0, "rgba(237, 12, 101, 0.16)");
-      bloom.addColorStop(0.45, "rgba(181, 211, 52, 0.08)");
-      bloom.addColorStop(1, "transparent");
-      ctx.fillStyle = bloom;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (pointer.x > -100) {
+        const bloom = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 180);
+        bloom.addColorStop(0, "rgba(237, 12, 101, 0.16)");
+        bloom.addColorStop(0.45, "rgba(181, 211, 52, 0.08)");
+        bloom.addColorStop(1, "transparent");
+        ctx.fillStyle = bloom;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
 
       points.forEach((p) => {
         p.pulse += 0.02;
@@ -512,13 +533,17 @@
         ctx.fill();
         ctx.globalAlpha = 1;
       });
+      // Spatial hash-ish: only check nearby pairs via step sampling to cut O(n²) cost
+      const linkDist = 110;
       for (let i = 0; i < points.length; i += 1) {
         for (let j = i + 1; j < points.length; j += 1) {
           const dx = points[i].x - points[j].x;
+          if (dx > linkDist || dx < -linkDist) continue;
           const dy = points[i].y - points[j].y;
+          if (dy > linkDist || dy < -linkDist) continue;
           const d = Math.hypot(dx, dy);
-          if (d < 120) {
-            const t = 1 - d / 120;
+          if (d < linkDist) {
+            const t = 1 - d / linkDist;
             ctx.beginPath();
             ctx.moveTo(points[i].x, points[i].y);
             ctx.lineTo(points[j].x, points[j].y);
@@ -563,7 +588,6 @@
         const dy = p.y - e.clientY;
         const d = Math.hypot(dx, dy);
         if (d < 150 && d > 0.001) {
-          // near cursor: swirl + gentle attract
           p.vx += (-dy / d) * 0.08 + (-dx / d) * 0.04;
           p.vy += (dx / d) * 0.08 + (-dy / d) * 0.04;
           const s = Math.hypot(p.vx, p.vy);
@@ -648,7 +672,7 @@
   assignRevealRhythm();
 
   const startReveals = () => {
-    if (reducedMotion || !("IntersectionObserver" in window)) {
+    if (reducedMotion || isMobilePerf || !("IntersectionObserver" in window)) {
       revealEls.forEach((el) => el.classList.add("is-visible"));
       return;
     }
@@ -693,16 +717,16 @@
 
     const run = () => {
       el.textContent = `${format(startValue)}${suffix}`;
-      const start = performance.now();
-      const tick = (now) => {
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
         const value = startValue + (target - startValue) * eased;
         el.textContent = `${format(value)}${suffix}`;
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+      if (t < 1) requestAnimationFrame(tick);
     };
+    requestAnimationFrame(tick);
+  };
 
     if (delay > 0) {
       window.setTimeout(run, delay);
@@ -712,10 +736,10 @@
   };
 
   const startCounters = () => {
-    const heroCounters = document.querySelectorAll(".hero [data-count]");
+  const heroCounters = document.querySelectorAll(".hero [data-count]");
     heroCounters.forEach((el, index) => animateCounter(el, index * 120));
 
-    const deferredCounters = [...counters].filter((el) => !el.closest(".hero"));
+  const deferredCounters = [...counters].filter((el) => !el.closest(".hero"));
     if (!deferredCounters.length) return;
 
     const playDeferred = (el) => {
@@ -730,18 +754,18 @@
     };
 
     if ("IntersectionObserver" in window) {
-      const cio = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
+    const cio = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             playDeferred(entry.target);
             cio.unobserve(entry.target);
-          });
-        },
+        });
+      },
         { threshold: 0.35, rootMargin: "0px 0px -8% 0px" }
-      );
-      deferredCounters.forEach((el) => cio.observe(el));
-    } else {
+    );
+    deferredCounters.forEach((el) => cio.observe(el));
+  } else {
       deferredCounters.forEach(playDeferred);
     }
   };
@@ -1083,9 +1107,11 @@
   if (industriesPrev) industriesPrev.addEventListener("click", () => scrollIndustries(-1));
   if (industriesNext) industriesNext.addEventListener("click", () => scrollIndustries(1));
 
-  if (industriesTrack && !reducedMotion) {
+  if (industriesTrack && !reducedMotion && !isMobilePerf) {
     let industriesTimer = 0;
     let industriesPaused = false;
+    let industriesInView = true;
+    const industriesInterval = 3800;
 
     const stopIndustriesAuto = () => {
       if (industriesTimer) {
@@ -1096,12 +1122,12 @@
 
     const startIndustriesAuto = () => {
       stopIndustriesAuto();
-      if (industriesPaused) return;
+      if (industriesPaused || !industriesInView) return;
       industriesTimer = window.setInterval(() => {
-        if (document.hidden || industriesPaused) return;
+        if (document.hidden || industriesPaused || !industriesInView) return;
         if (industryModal && !industryModal.hidden) return;
         scrollIndustries(1);
-      }, 3800);
+      }, industriesInterval);
     };
 
     const pauseIndustriesAuto = () => {
@@ -1113,6 +1139,18 @@
       industriesPaused = false;
       startIndustriesAuto();
     };
+
+    if ("IntersectionObserver" in window && industriesCarousel) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          industriesInView = entries.some((entry) => entry.isIntersecting);
+          if (industriesInView) startIndustriesAuto();
+          else stopIndustriesAuto();
+        },
+        { threshold: 0.2 }
+      );
+      io.observe(industriesCarousel);
+    }
 
     industriesCarousel?.addEventListener("pointerenter", pauseIndustriesAuto);
     industriesCarousel?.addEventListener("pointerleave", resumeIndustriesAuto);
@@ -1130,7 +1168,7 @@
     industriesTrack.addEventListener(
       "pointerup",
       () => {
-        window.setTimeout(resumeIndustriesAuto, 1200);
+        window.setTimeout(resumeIndustriesAuto, 1600);
       },
       { passive: true }
     );
@@ -1283,13 +1321,16 @@
   };
 
   const logoMarkup = (items) => {
-    const unique = dedupeLogos(items);
+    let unique = dedupeLogos(items);
+    // Mobile: fewer logos, no duplicate marquee strip (cuts DOM + GPU animation cost)
+    if (isMobilePerf) unique = unique.slice(0, 16);
     const markup = unique
       .map(
         ([name, src]) =>
-          `<div class="logo-item"><img src="${asset(src)}" alt="${name}" loading="lazy" width="120" height="48" /></div>`
+          `<div class="logo-item"><img src="${asset(src)}" alt="${name}" loading="lazy" decoding="async" width="120" height="48" /></div>`
       )
       .join("");
+    if (isMobilePerf) return markup;
     // Second copy is for seamless infinite scroll only (CSS translates -50%)
     return markup + markup;
   };
@@ -1303,10 +1344,27 @@
   ];
 
   if (logoTrack) {
-    logoTrack.innerHTML = logoMarkup(consumerBrandLogos);
-  }
-
-  if (logoTrackAlt) {
+    if (isMobilePerf) {
+      // Tiny static grid only — no marquee duplicate strip
+      const sample = dedupeLogos([...consumerBrandLogos, ...remainingTrustedLogos]).slice(0, 10);
+      logoTrack.classList.add("logo-track--static");
+      logoTrack.innerHTML = sample
+        .map(
+          ([name, src]) =>
+            `<div class="logo-item"><img src="${asset(src)}" alt="${name}" loading="lazy" decoding="async" width="72" height="72" /></div>`
+        )
+        .join("");
+      if (logoTrackAlt) {
+        logoTrackAlt.innerHTML = "";
+        logoTrackAlt.setAttribute("hidden", "");
+        const wall = logoTrackAlt.closest(".logo-wall");
+        if (wall) wall.setAttribute("hidden", "");
+      }
+    } else {
+      logoTrack.innerHTML = logoMarkup(consumerBrandLogos);
+      if (logoTrackAlt) logoTrackAlt.innerHTML = logoMarkup(remainingTrustedLogos);
+    }
+  } else if (logoTrackAlt && !isMobilePerf) {
     logoTrackAlt.innerHTML = logoMarkup(remainingTrustedLogos);
   }
 
@@ -1672,13 +1730,22 @@
       countryInput.setCustomValidity(isAr ? "اختاري الدولة" : "Please select a country");
     }
     setPhoneCode("+20");
-    renderCountryList("");
-    renderPhoneCodeList("");
+    // Defer heavy country lists until first open (major mobile DOM cost)
+    let countryListsReady = false;
+    const ensureCountryLists = () => {
+      if (countryListsReady) return;
+      renderCountryList("");
+      renderPhoneCodeList("");
+      countryListsReady = true;
+    };
+    if (!isMobilePerf) ensureCountryLists();
 
     if (countryToggle) {
       countryToggle.addEventListener("click", () => {
-        if (countryPanel?.hidden) openCountrySelect();
-        else closeCountrySelect();
+        if (countryPanel?.hidden) {
+          ensureCountryLists();
+          openCountrySelect();
+        } else closeCountrySelect();
       });
     }
 
@@ -1708,8 +1775,10 @@
 
     if (phoneCodeToggle) {
       phoneCodeToggle.addEventListener("click", () => {
-        if (phoneCodePanel?.hidden) openPhoneCode();
-        else closePhoneCode();
+        if (phoneCodePanel?.hidden) {
+          ensureCountryLists();
+          openPhoneCode();
+        } else closePhoneCode();
       });
     }
 

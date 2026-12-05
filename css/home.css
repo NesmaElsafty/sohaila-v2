@@ -3403,3 +3403,82 @@
   .hero .float-card.hero__float--projects { right: 6%; left: auto; }
   .hero .float-card.hero__float--markets { right: 2%; left: auto; }
 }
+
+/* Mobile perf — solid fills, static logos, no continuous animation */
+@media (max-width: 900px), (pointer: coarse) {
+  .float-card,
+  .experience-counter,
+  .industry-card__face {
+    background: var(--surface) !important;
+    box-shadow: var(--shadow-sm) !important;
+  }
+
+  [data-theme="dark"] .float-card,
+  [data-theme="dark"] .experience-counter,
+  [data-theme="dark"] .industry-card__face {
+    background: var(--surface-soft) !important;
+  }
+
+  .logo-wall {
+    overflow: visible;
+    mask-image: none;
+    padding-block: 0.4rem;
+  }
+
+  .logo-track,
+  .logo-track--reverse,
+  [dir="rtl"] .logo-track,
+  [dir="rtl"] .logo-track--reverse {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .logo-item {
+    width: 58px;
+    height: 58px;
+  }
+
+  .float-card,
+  .experience-counter,
+  .industry-card__face,
+  .expertise-card,
+  .cred-badge,
+  .contact-panel,
+  .inquiry-option,
+  .service-preview-card,
+  .about-stats .stat-card {
+    animation: none !important;
+    will-change: auto !important;
+    transition: none !important;
+  }
+
+  .float-card::before,
+  .experience-counter::before,
+  .industry-card__face::before,
+  .expertise-card::before,
+  .cred-badge::before,
+  .contact-panel::before,
+  .inquiry-option::before,
+  .service-preview-card::before {
+    content: none !important;
+    animation: none !important;
+  }
+
+  #trusted-by,
+  #about-me,
+  #expertise,
+  #impact,
+  #markets,
+  #credentials,
+  #work-with-me,
+  #contact,
+  .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 800px;
+  }
+}

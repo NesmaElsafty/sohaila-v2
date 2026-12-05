@@ -492,3 +492,47 @@
     filter: none;
   }
 }
+
+/* Mobile perf — cut blur, shimmer, and continuous GPU work */
+@media (max-width: 900px), (pointer: coarse) {
+  .motion-canvas,
+  .hero__motion,
+  .hero__motion-orb,
+  .hero__motion-ring,
+  .page-hero::before,
+  .page-hero::after {
+    display: none !important;
+  }
+
+  .js-motion [data-reveal],
+  .js-motion [data-reveal="up"],
+  .js-motion [data-reveal="clip"],
+  .js-motion [data-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .float-card,
+  .experience-counter,
+  .industry-card__face,
+  .expertise-card,
+  .cred-badge,
+  .contact-panel,
+  .inquiry-option,
+  .service-preview-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .js-motion .section-title .accent::after,
+  .js-motion .page-hero__title .accent::after,
+  .about-stats .stat-card,
+  .js-motion .creds-strip .cred-badge,
+  .js-motion .services-carousel .service-preview-card {
+    animation: none !important;
+  }
+}

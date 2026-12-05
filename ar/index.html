@@ -88,12 +88,17 @@
         <div class="hero__visual" data-reveal="right" style="--reveal-delay: 160ms">
           <div class="hero__compose">
             <div class="hero__portrait">
-              <img
-                src="../assets/photography/hero/hero.png"
-                alt="سهيلة حليم، خبيرة استراتيجيات العلامة التجارية والتسويق ونمو الأعمال"
-                width="982"
-                height="1268"
-              />
+              <picture>
+                <source srcset="../assets/photography/hero/hero.webp" type="image/webp" />
+                <img
+                  src="../assets/photography/hero/hero.png"
+                  alt="سهيلة حليم، خبيرة استراتيجيات العلامة التجارية والتسويق ونمو الأعمال"
+                  width="900"
+                  height="1160"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </picture>
             </div>
           </div>
 
@@ -352,32 +357,32 @@
 
         <div class="expertise-grid" data-reveal data-stagger>
           <article class="expertise-card">
-            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/brand-strategy.png" alt="" /></div>
+            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/brand-strategy.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></div>
             <h3>استراتيجية العلامة والتمركز</h3>
             <p>بناء علامات مميزة، ومواقع سوقية تنافسية، وعروض قيمة مقنعة.</p>
           </article>
           <article class="expertise-card">
-            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/marketing-strategy.png" alt="" /></div>
+            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/marketing-strategy.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></div>
             <h3>استراتيجية التسويق وتطوير السوق</h3>
             <p>تصميم استراتيجيات متكاملة تربط أولويات العمل بفرص السوق.</p>
           </article>
           <article class="expertise-card">
-            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/business-growth.png" alt="" /></div>
+            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/business-growth.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></div>
             <h3>نمو الأعمال والتطوير</h3>
             <p>تحديد فرص النمو، وتحسين النماذج التجارية، ودعم توسّع الأعمال.</p>
           </article>
           <article class="expertise-card">
-            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/product-offer.png" alt="" /></div>
+            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/product-offer.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></div>
             <h3>تطوير المنتجات والعروض</h3>
             <p>تحويل الخبرة وقدرات العمل إلى عروض جاهزة للسوق وذات قيمة.</p>
           </article>
           <article class="expertise-card">
-            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/sales-funnels.png" alt="" /></div>
+            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/sales-funnels.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></div>
             <h3>استحواذ العملاء ومسارات البيع</h3>
             <p>بناء أنظمة استحواذ تركّز على التحويل وتربط توليد الطلب بالإيرادات.</p>
           </article>
           <article class="expertise-card">
-            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/digital-marketing.png" alt="" /></div>
+            <div class="expertise-card__icon"><img src="../assets/case-studies/expertise/digital-marketing.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></div>
             <h3>القيادة التسويقية الاستراتيجية</h3>
             <p>تقديم التوجيه الاستراتيجي، والإشراف على الحملات، وقيادة التنفيذ عبر الفرق.</p>
           </article>
@@ -444,7 +449,10 @@
         <div class="markets-block" data-reveal>
           <h3 class="markets-block__title">الأسواق التي عملت فيها</h3>
           <div class="markets-map">
-            <img src="../assets/photography/markets/multi-market-map.png" alt="خريطة الأسواق الإقليمية التي عملت فيها سهيلة" width="900" height="640" />
+            <picture>
+              <source srcset="../assets/photography/markets/multi-market-map.webp" type="image/webp" />
+              <img src="../assets/photography/markets/multi-market-map.png" alt="خريطة الأسواق الإقليمية التي عملت فيها سهيلة" width="900" height="640" loading="lazy" decoding="async" />
+            </picture>
           </div>
         </div>
       </div>
@@ -462,7 +470,7 @@
           <div class="creds-group">
             <div class="creds-badges">
               <article class="cred-badge">
-                <div class="cred-badge__icon"><img src="../assets/certifications/logos/google.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/google.svg" alt="" width="40" height="40" loading="lazy" decoding="async" /></div>
                 <div class="cred-badge__body">
                   <h3 class="cred-badge__title">معتمدة من Google</h3>
                   <p class="cred-badge__issuer">شهادات التسويق والإعلان الرقمي من Google</p>
@@ -470,7 +478,7 @@
               </article>
 
               <article class="cred-badge">
-                <div class="cred-badge__icon"><img src="../assets/certifications/logos/meta.png" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/meta.png" alt="" width="40" height="40" loading="lazy" decoding="async" /></div>
                 <div class="cred-badge__body">
                   <h3 class="cred-badge__title">معتمدة من Meta (Facebook)</h3>
                   <ul class="cred-badge__list">
@@ -488,7 +496,7 @@
             </div>
             <div class="creds-badges">
               <article class="cred-badge">
-                <div class="cred-badge__icon"><img src="../assets/certifications/logos/aast.png" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/aast.png" alt="" width="40" height="40" loading="lazy" decoding="async" /></div>
                 <div class="cred-badge__body">
                   <h3 class="cred-badge__title">ماجستير إدارة الأعمال (MBA) – الذكاء الاصطناعي</h3>
                   <p class="cred-badge__issuer">الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري (AAST)</p>
@@ -496,7 +504,7 @@
               </article>
 
               <article class="cred-badge">
-                <div class="cred-badge__icon"><img src="../assets/certifications/logos/uppsala.png" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/uppsala.png" alt="" width="40" height="40" loading="lazy" decoding="async" /></div>
                 <div class="cred-badge__body">
                   <h3 class="cred-badge__title">ماجستير مصغّر في إدارة الأعمال (MBA) – التسويق</h3>
                   <p class="cred-badge__issuer">جامعة أوبسالا، السويد</p>
@@ -504,7 +512,7 @@
               </article>
 
               <article class="cred-badge">
-                <div class="cred-badge__icon"><img src="../assets/certifications/logos/harvard.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/harvard.svg" alt="" width="40" height="40" loading="lazy" decoding="async" /></div>
                 <div class="cred-badge__body">
                   <h3 class="cred-badge__title">تخصص التسويق العصبي</h3>
                   <p class="cred-badge__issuer">جامعة هارفارد، الولايات المتحدة</p>
@@ -512,7 +520,7 @@
               </article>
 
               <article class="cred-badge">
-                <div class="cred-badge__icon"><img src="../assets/certifications/logos/eslsca.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/eslsca.svg" alt="" width="40" height="40" loading="lazy" decoding="async" /></div>
                 <div class="cred-badge__body">
                   <h3 class="cred-badge__title">محترفة إدارة المشاريع (PMP) – تدريب إدارة المشاريع</h3>
                   <p class="cred-badge__issuer">جامعة إسلكا، مصر</p>
@@ -520,7 +528,7 @@
               </article>
 
               <article class="cred-badge">
-                <div class="cred-badge__icon"><img src="../assets/certifications/logos/auc.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/auc.svg" alt="" width="40" height="40" loading="lazy" decoding="async" /></div>
                 <div class="cred-badge__body">
                   <h3 class="cred-badge__title">دبلوم التسويق المهني</h3>
                   <p class="cred-badge__issuer">الجامعة الأمريكية بالقاهرة (AUC)</p>
@@ -528,7 +536,7 @@
               </article>
 
               <article class="cred-badge">
-                <div class="cred-badge__icon"><img src="../assets/certifications/logos/google.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/google.svg" alt="" width="40" height="40" loading="lazy" decoding="async" /></div>
                 <div class="cred-badge__body">
                   <h3 class="cred-badge__title">محترفة تسويق معتمدة من Google</h3>
                   <p class="cred-badge__issuer">Google</p>
@@ -543,7 +551,7 @@
             </div>
             <div class="creds-badges">
               <article class="cred-badge">
-                <div class="cred-badge__icon"><img src="../assets/certifications/logos/facebook.svg" alt="" width="40" height="40" /></div>
+                <div class="cred-badge__icon"><img src="../assets/certifications/logos/facebook.svg" alt="" width="40" height="40" loading="lazy" decoding="async" /></div>
                 <div class="cred-badge__body">
                   <h3 class="cred-badge__title">مستشارة إعلام سابقة في Facebook</h3>
                   <p class="cred-badge__issuer">خبرة مهنية في التسويق الرقمي واستراتيجية الإعلان وحلول التسويق القائمة على الأداء.</p>
